@@ -1,0 +1,756 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.MotorView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mvvm="clr-namespace:Sumarte.Mvvm.Controls;assembly=mvvm"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10" Orientation="Vertical">
+            <!--  表头  -->
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Index" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Name" />
+                <TextBlock
+                    Width="150"
+                    Margin="0,0,40,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Value" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Unit" />
+                <TextBlock
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Description" />
+            </StackPanel>
+
+            <!--  电机极对数  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="0" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Number of motor pole pairs" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <ComboBox
+                        Width="160"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Left"
+                        ItemsSource="{Binding PolePairOptions}"
+                        SelectedItem="{Binding PolePairNum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Number of pole pairs for the motor" />
+            </StackPanel>
+
+            <!--  定子电阻  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="1" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Stator resistance" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding RS, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ohm" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Stator resistance in Ohm" />
+            </StackPanel>
+
+            <!--  定子电感  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="2" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Stator inductance" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="6"
+                        Step="0.000001"
+                        Wide="160"
+                        Value="{Binding LS, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Henry" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Stator inductance in Henry, for I-PMSM (internal) it is equal to Lq" />
+            </StackPanel>
+
+            <!--  最大额定转速  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="3" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Max rated speed" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding MOTOR_MAX_SPEED_RPM, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="RPM" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Maximum rated speed in RPM" />
+            </StackPanel>
+
+            <!--  电压常数  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="4" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Voltage constant" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding MOTOR_VOLTAGE_CONST, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="V/kRPM" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Voltages RMS ph-ph/kRPM, used to calculate back EMF with formula E = Kv * n" />
+            </StackPanel>
+
+            <!--  额定电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="5" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Nominal current" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding NOMINAL_CURRENT_A, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Nominal current in Ampere, used to saturate PID output for speed regulation" />
+            </StackPanel>
+
+            <!--  去磁电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="6" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Demagnetization current" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding ID_DEMAG_A, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Demagnetization current in Ampere" />
+            </StackPanel>
+
+            <!--  编码器每转脉冲数  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="7" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Encoder pulses per revolution" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding ENCODER_PPR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Number of pulses per revolution for the encoder" />
+            </StackPanel>
+
+            <!--  最大应用速度（单位）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="8" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Max application speed (unit)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding MAX_APPLICATION_SPEED_UNIT, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Maximum application speed in specific units" />
+            </StackPanel>
+
+            <!--  最小应用速度（单位）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="9" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Min application speed (unit)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding MIN_APPLICATION_SPEED_UNIT, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Minimum application speed in specific units" />
+            </StackPanel>
+
+            <!--  最大应用速度（RPM）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="10" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Max application speed (RPM)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding MAX_APPLICATION_SPEED_RPM, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="RPM" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Maximum application speed in RPM" />
+            </StackPanel>
+
+            <!--  最小应用速度（RPM）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="11" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Min application speed (RPM)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding MIN_APPLICATION_SPEED_RPM, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="RPM" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Minimum application speed in RPM" />
+            </StackPanel>
+
+            <!--  最大q轴电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="12" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Max q-axis current" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding IQMAX_A, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Maximum q-axis current in amperes" />
+            </StackPanel>
+
+            <!--  默认目标速度（RPM）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="13" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Default target speed (RPM)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding DEFAULT_TARGET_SPEED_RPM, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="RPM" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default target speed in RPM" />
+            </StackPanel>
+
+            <!--  默认目标速度（单位）  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="14" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Default target speed (unit)" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding DEFAULT_TARGET_SPEED_UNIT, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default target speed in specific units" />
+            </StackPanel>
+
+            <!--  默认转矩分量电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="15" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Default torque component" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding DEFAULT_TORQUE_COMPONENT_A, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default torque component current in amperes" />
+            </StackPanel>
+
+            <!--  默认磁通分量电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="16" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Default flux component" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding DEFAULT_FLUX_COMPONENT_A}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default flux component current in amperes" />
+            </StackPanel>
+
+            <!--  对齐角度  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="17" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Alignment angle" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding ALIGNMENT_ANGLE_DEG, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Degree" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Alignment angle in degrees" />
+            </StackPanel>
+
+            <!--  最终对齐电流  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="18" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Final alignment current" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding FINAL_I_ALIGNMENT_A, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ampere" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Final alignment current in amperes" />
+            </StackPanel>
+
+            <!--  标称母线电压  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="19" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Nominal bus voltage" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding NOMINAL_BUS_VOLTAGE_V, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Volt" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Nominal bus voltage in volts" />
+            </StackPanel>
+
+            <!--  温度传感器参考电压  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="20" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Temperature sensor ref voltage" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="3"
+                        Step="0.001"
+                        Wide="160"
+                        Value="{Binding V0_V, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Volt" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Temperature sensor reference voltage at 25°C in volts" />
+            </StackPanel>
+
+            <!--  温度传感器参考温度  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="21" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Temperature sensor ref temp" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding T0_C, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="°C" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Temperature sensor reference temperature in Celsius" />
+            </StackPanel>
+
+            <!--  温度传感器电压-温度斜率  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="22" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Temp sensor voltage slope" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="3"
+                        Step="0.001"
+                        Wide="160"
+                        Value="{Binding dV_dT, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="V/°C" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Temperature sensor voltage-temperature slope in V/°C" />
+            </StackPanel>
+
+            <!--  最大功率级温度  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="23" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Max power stage temperature" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <TextBox
+                        Width="160"
+                        InputScope="Number"
+                        Text="{Binding T_MAX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="°C" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Maximum power stage operating temperature in Celsius" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,346 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.ScriptExecutionView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:avalon="http://icsharpcode.net/sharpdevelop/avalonedit"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="xForeground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="#1E54C2" />
+            <GradientStop Offset="1.0" Color="#072A77" />
+        </LinearGradientBrush>
+        <Style x:Key="xIcon" TargetType="{x:Type icon:PackIconBase}">
+            <Setter Property="Foreground" Value="{StaticResource xForeground}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <!--  新增：禁用状态 Trigger  -->
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="#808080" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="5" Orientation="Vertical">
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Width="90"
+                    Margin="0,0,8,0"
+                    Command="{Binding ImportScriptCommand}"
+                    Content="导入脚本" />
+                <Button
+                    Width="90"
+                    Margin="0,0,8,0"
+                    Command="{Binding ExecuteScriptCommand}"
+                    Content="执行脚本" />
+                <Button
+                    Width="90"
+                    Command="{Binding SaveScriptCommand}"
+                    Content="保存" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Foreground="Red">Please turn on control mode before executing the script</TextBlock>
+            </StackPanel>
+        </StackPanel>
+
+
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <!--#region 右侧工具栏-->
+
+            <ScrollViewer
+                Grid.Column="0"
+                HorizontalScrollBarVisibility="Auto"
+                VerticalScrollBarVisibility="Auto">
+
+                <StackPanel Background="#d4d4d4" Orientation="Vertical">
+                    <!--#region 功能按钮-->
+                    <Expander Header="foundation">
+                        <StackPanel Background="#d4d4d4" Orientation="Vertical">
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddFunctionCommand}"
+                                Style="{StaticResource xButton}">
+                                Function
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddFunctionAsyncCommand}"
+                                Style="{StaticResource xButton}">
+                                FunctionAsync
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddDelayCommand}"
+                                Style="{StaticResource xButton}">
+                                Delay
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddIntVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(Int)
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddFloatVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(Float)
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddDoubleVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(Double)
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddBoolVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(Bool)
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddStringVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(String)
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding AddBitVariableCommand}"
+                                Style="{StaticResource xButton}">
+                                variable(byte)
+                            </Button>
+                        </StackPanel>
+                    </Expander>
+                    <!--#endregion-->
+
+                    <!--#region 控制按钮-->
+                    <Expander Header="Control">
+                        <StackPanel Background="#d4d4d4" Orientation="Vertical">
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding StartCommand}"
+                                Style="{StaticResource xButton}">
+                                Start
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding StopCommand}"
+                                Style="{StaticResource xButton}">
+                                Stop
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding ResetCommand}"
+                                Style="{StaticResource xButton}">
+                                Reset
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding ExecuteRampCommand}"
+                                Style="{StaticResource xButton}">
+                                Execute Ramp
+                            </Button>
+                        </StackPanel>
+                    </Expander>
+                    <!--#endregion-->
+
+                    <!--#region 服务按钮-->
+                    <Expander Header="Services">
+                        <StackPanel Background="#d4d4d4" Orientation="Vertical">
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service10Command}"
+                                Style="{StaticResource xButton}">
+                                Service10
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service11Command}"
+                                Style="{StaticResource xButton}">
+                                Service11
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service14Command}"
+                                Style="{StaticResource xButton}">
+                                Service14
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service22Command}"
+                                Style="{StaticResource xButton}">
+                                Service22
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service27Command}"
+                                Style="{StaticResource xButton}">
+                                Service27
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service2aCommand}"
+                                Style="{StaticResource xButton}">
+                                Service2a
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service2cCommand}"
+                                Style="{StaticResource xButton}">
+                                Service2c
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service2eCommand}"
+                                Style="{StaticResource xButton}">
+                                Service2e
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service2fCommand}"
+                                Style="{StaticResource xButton}">
+                                Service2f
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service31Command}"
+                                Style="{StaticResource xButton}">
+                                Service31
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service34Command}"
+                                Style="{StaticResource xButton}">
+                                Service34
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service36Command}"
+                                Style="{StaticResource xButton}">
+                                Service36
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service37Command}"
+                                Style="{StaticResource xButton}">
+                                Service37
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service3eCommand}"
+                                Style="{StaticResource xButton}">
+                                Service3e
+                            </Button>
+                            <Button
+                                Margin="5"
+                                Padding="5,3,5,3"
+                                Command="{Binding Service87Command}"
+                                Style="{StaticResource xButton}">
+                                Service87
+                            </Button>
+                        </StackPanel>
+                    </Expander>
+                    <!--#endregion-->
+                </StackPanel>
+            </ScrollViewer>
+
+            <!--#endregion-->
+            <!--#region 宽度调节栏-->
+            <GridSplitter
+                Grid.Column="1"
+                Width="5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Stretch"
+                Background="#CCCCCC" />
+            <!--#endregion-->
+            <!--#region 脚本代码编辑栏-->
+
+            <avalon:TextEditor
+                x:Name="PART_TextEditor"
+                Grid.Column="2"
+                Background="#D4D4D4"
+                Document="{Binding Document, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+                FontFamily="Consolas"
+                FontSize="14"
+                Foreground="#1E1E1E"
+                HorizontalScrollBarVisibility="Auto"
+                ShowLineNumbers="True"
+                SyntaxHighlighting="C#"
+                VerticalScrollBarVisibility="Auto"
+                WordWrap="False" />
+
+            <!--#endregion-->
+        </Grid>
+
+        <!--  新增：状态栏  -->
+        <StatusBar
+            Grid.Row="2"
+            Padding="5,2"
+            Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock
+                    x:Name="txtCaretPosition"
+                    FontFamily="Consolas"
+                    FontSize="12"
+                    Foreground="#1E1E1E"
+                    Text="行: 1  列: 1  偏移: 0" />
+            </StatusBarItem>
+            <!--  可选：添加更多信息，如总行数、字符数等  -->
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock
+                    x:Name="txtDocumentInfo"
+                    FontFamily="Consolas"
+                    FontSize="12"
+                    Foreground="#1E1E1E"
+                    Text="" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

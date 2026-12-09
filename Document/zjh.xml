@@ -1,0 +1,1332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotorStudioModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <UartAdapter>
+    <Name />
+    <Datalinks>
+      <Datalink xsi:type="UartDataLink">
+        <Running>false</Running>
+      </Datalink>
+      <Datalink xsi:type="UartDataLink">
+        <Running>false</Running>
+      </Datalink>
+      <Datalink xsi:type="UartDataLink">
+        <Running>false</Running>
+      </Datalink>
+      <Datalink xsi:type="UartDataLink">
+        <Running>false</Running>
+      </Datalink>
+    </Datalinks>
+    <PortName>COM6</PortName>
+    <Baudrate>921600</Baudrate>
+    <DataBits>8</DataBits>
+    <StopBits>1</StopBits>
+  </UartAdapter>
+  <XaAdapter>
+    <Name />
+    <Datalinks>
+      <Datalink xsi:type="XaDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="XaDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="XaDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="XaDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+    </Datalinks>
+    <Baudrate>5000000</Baudrate>
+    <HighSpeedBaudRate>1000000</HighSpeedBaudRate>
+  </XaAdapter>
+  <ZlgAdapter>
+    <Name />
+    <Datalinks>
+      <Datalink xsi:type="ZlgDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="ZlgDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="ZlgDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+      <Datalink xsi:type="ZlgDatalink">
+        <Running>false</Running>
+        <startReceivesTime>0</startReceivesTime>
+        <endReceivesTime>0</endReceivesTime>
+        <endTime>0</endTime>
+        <errorTime>0</errorTime>
+        <IsCan>false</IsCan>
+      </Datalink>
+    </Datalinks>
+    <devIndex>0</devIndex>
+    <Baudrate>5000000</Baudrate>
+    <HighSpeedBaudRate>1000000</HighSpeedBaudRate>
+  </ZlgAdapter>
+  <Motor>
+    <POLE_PAIR_NUM>7</POLE_PAIR_NUM>
+    <RS>0.1</RS>
+    <LS>3.7E-05</LS>
+    <MOTOR_MAX_SPEED_RPM>4500</MOTOR_MAX_SPEED_RPM>
+    <MOTOR_VOLTAGE_CONST>6.1</MOTOR_VOLTAGE_CONST>
+    <NOMINAL_CURRENT_A>1.6</NOMINAL_CURRENT_A>
+    <ID_DEMAG_A>-1.6</ID_DEMAG_A>
+    <ENCODER_PPR>512</ENCODER_PPR>
+    <MAX_APPLICATION_SPEED_UNIT>4500</MAX_APPLICATION_SPEED_UNIT>
+    <MIN_APPLICATION_SPEED_UNIT>0</MIN_APPLICATION_SPEED_UNIT>
+    <MAX_APPLICATION_SPEED_RPM>4500</MAX_APPLICATION_SPEED_RPM>
+    <MIN_APPLICATION_SPEED_RPM>0</MIN_APPLICATION_SPEED_RPM>
+    <IQMAX_A>1.6</IQMAX_A>
+    <DEFAULT_TARGET_SPEED_RPM>500</DEFAULT_TARGET_SPEED_RPM>
+    <DEFAULT_TARGET_SPEED_UNIT>500</DEFAULT_TARGET_SPEED_UNIT>
+    <DEFAULT_TORQUE_COMPONENT_A>0</DEFAULT_TORQUE_COMPONENT_A>
+    <DEFAULT_FLUX_COMPONENT_A>0</DEFAULT_FLUX_COMPONENT_A>
+    <ALIGNMENT_ANGLE_DEG>0</ALIGNMENT_ANGLE_DEG>
+    <FINAL_I_ALIGNMENT_A>0</FINAL_I_ALIGNMENT_A>
+    <NOMINAL_BUS_VOLTAGE_V>12</NOMINAL_BUS_VOLTAGE_V>
+    <V0_V>1.055</V0_V>
+    <T0_C>25</T0_C>
+    <dV_dT>0.023</dV_dT>
+    <T_MAX>110</T_MAX>
+  </Motor>
+  <Mcu>
+    <SYSCLK_FREQ>170000000</SYSCLK_FREQ>
+    <TIM_CLOCK_DIVIDER>1</TIM_CLOCK_DIVIDER>
+    <ADV_TIM_CLK_MHZ>170</ADV_TIM_CLK_MHZ>
+    <ADC_CLK_MHZ>42</ADC_CLK_MHZ>
+    <VBUS_SW_FILTER_BW_FACTOR>6</VBUS_SW_FILTER_BW_FACTOR>
+    <ADC_TRIG_CONV_LATENCY_CYCLES>3.5</ADC_TRIG_CONV_LATENCY_CYCLES>
+    <ADC_SAR_CYCLES>12.5</ADC_SAR_CYCLES>
+    <ADC_REFERENCE_VOLTAGE>3.3</ADC_REFERENCE_VOLTAGE>
+    <SYS_TICK_FREQUENCY>2000</SYS_TICK_FREQUENCY>
+    <HTMIN>1</HTMIN>
+    <TEMP_SW_FILTER_BW_FACTOR>250</TEMP_SW_FILTER_BW_FACTOR>
+    <SAMPLING_CYCLE_CORRECTION>0.5</SAMPLING_CYCLE_CORRECTION>
+    <ENC_IC_FILTER>12</ENC_IC_FILTER>
+    <SS_MEAS_ERRORS_BEFORE_FAULTS>3</SS_MEAS_ERRORS_BEFORE_FAULTS>
+    <POSITION_LOOP_FREQUENCY_HZ>1000</POSITION_LOOP_FREQUENCY_HZ>
+    <ENC_AVRG_FIFO_DEPTH>16</ENC_AVRG_FIFO_DEPTH>
+    <PWM_FREQUENCY>30000</PWM_FREQUENCY>
+    <PWM_FREQ_SCALING>1</PWM_FREQ_SCALING>
+    <REGULATION_EXECUTION_RATE>1</REGULATION_EXECUTION_RATE>
+    <DEFAULT_CONTROL_MODE>mc_ctrl_mode_speed</DEFAULT_CONTROL_MODE>
+    <PID_TORQUE_KP_DEFAULT>252</PID_TORQUE_KP_DEFAULT>
+    <PID_TORQUE_KI_DEFAULT>46</PID_TORQUE_KI_DEFAULT>
+    <PID_TORQUE_KD_DEFAULT>100</PID_TORQUE_KD_DEFAULT>
+    <PID_TORQUE_KP_DIV>8192</PID_TORQUE_KP_DIV>
+    <PID_TORQUE_KI_DIV>16384</PID_TORQUE_KI_DIV>
+    <PID_TORQUE_KD_DIV>8192</PID_TORQUE_KD_DIV>
+    <PID_TORQUE_KP_DIV_LOG>13</PID_TORQUE_KP_DIV_LOG>
+    <PID_TORQUE_KI_DIV_LOG>14</PID_TORQUE_KI_DIV_LOG>
+    <PID_TORQUE_KD_DIV_LOG>13</PID_TORQUE_KD_DIV_LOG>
+    <PID_TORQUE_DIFF_TERM_ENABLING>0</PID_TORQUE_DIFF_TERM_ENABLING>
+    <PID_FLUX_KP_DEFAULT>252</PID_FLUX_KP_DEFAULT>
+    <PID_FLUX_KI_DEFAULT>46</PID_FLUX_KI_DEFAULT>
+    <PID_FLUX_KD_DEFAULT>100</PID_FLUX_KD_DEFAULT>
+    <PID_FLUX_KP_DIV>8192</PID_FLUX_KP_DIV>
+    <PID_FLUX_KI_DIV>16384</PID_FLUX_KI_DIV>
+    <PID_FLUX_KD_DIV>8192</PID_FLUX_KD_DIV>
+    <PID_FLUX_KP_DIV_LOG>13</PID_FLUX_KP_DIV_LOG>
+    <PID_FLUX_KI_DIV_LOG>14</PID_FLUX_KI_DIV_LOG>
+    <PID_FLUX_KD_DIV_LOG>13</PID_FLUX_KD_DIV_LOG>
+    <PID_FLUX_DIFF_TERM_ENABLING>0</PID_FLUX_DIFF_TERM_ENABLING>
+    <PID_SPEED_KP_DEFAULT>2061</PID_SPEED_KP_DEFAULT>
+    <PID_SPEED_KI_DEFAULT>2954</PID_SPEED_KI_DEFAULT>
+    <PID_SPEED_KD_DEFAULT>2954</PID_SPEED_KD_DEFAULT>
+    <PID_SPEED_KP_DIV>16</PID_SPEED_KP_DIV>
+    <PID_SPEED_KI_DIV>8192</PID_SPEED_KI_DIV>
+    <PID_SPEED_KD_DIV>16</PID_SPEED_KD_DIV>
+    <PID_SPEED_KP_DIV_LOG>4</PID_SPEED_KP_DIV_LOG>
+    <PID_SPEED_KI_DIV_LOG>13</PID_SPEED_KI_DIV_LOG>
+    <PID_SPEED_KD_DIV_LOG>4</PID_SPEED_KD_DIV_LOG>
+    <PID_SPEED_DIFF_TERM_ENABLING>0</PID_SPEED_DIFF_TERM_ENABLING>
+    <PID_POS_KP_DEFAULT>10000</PID_POS_KP_DEFAULT>
+    <PID_POS_KI_DEFAULT>1000</PID_POS_KI_DEFAULT>
+    <PID_POS_KD_DEFAULT>1000</PID_POS_KD_DEFAULT>
+    <PID_POS_KP_DIV>1024</PID_POS_KP_DIV>
+    <PID_POS_KI_DIV>32768</PID_POS_KI_DIV>
+    <PID_POS_KD_DIV>16</PID_POS_KD_DIV>
+    <PID_POS_KP_DIV_LOG>10</PID_POS_KP_DIV_LOG>
+    <PID_POS_KI_DIV_LOG>15</PID_POS_KI_DIV_LOG>
+    <PID_POS_KD_DIV_LOG>4</PID_POS_KD_DIV_LOG>
+    <PID_POS_ANGLE_STEP>10</PID_POS_ANGLE_STEP>
+    <PID_POS_MOV_DURATION>10</PID_POS_MOV_DURATION>
+    <PID_FWC_KP_DEFAULT>10000</PID_FWC_KP_DEFAULT>
+    <PID_FWC_KI_DEFAULT>1000</PID_FWC_KI_DEFAULT>
+    <PID_FWC_KD_DEFAULT>1000</PID_FWC_KD_DEFAULT>
+    <PID_FWC_KP_DIV>1024</PID_FWC_KP_DIV>
+    <PID_FWC_KI_DIV>32768</PID_FWC_KI_DIV>
+    <PID_FWC_KD_DIV>16</PID_FWC_KD_DIV>
+    <PID_FWC_KP_DIV_LOG>10</PID_FWC_KP_DIV_LOG>
+    <PID_FWC_KI_DIV_LOG>15</PID_FWC_KI_DIV_LOG>
+    <PID_FWC_KD_DIV_LOG>4</PID_FWC_KD_DIV_LOG>
+    <MOTOR_BUS_OV_THR>42624</MOTOR_BUS_OV_THR>
+    <MOTOR_BUS_UV_THR>29062</MOTOR_BUS_UV_THR>
+    <MOTOR_PHASE_OC_THR>12015</MOTOR_PHASE_OC_THR>
+    <MOTOR_TEMP_THR>100</MOTOR_TEMP_THR>
+    <MCU_TEMP_THR>130</MCU_TEMP_THR>
+    <OV_VOLTAGE_THRESHOLD_V>15</OV_VOLTAGE_THRESHOLD_V>
+    <UD_VOLTAGE_THRESHOLD_V>9</UD_VOLTAGE_THRESHOLD_V>
+    <ALIGNMENT_DURATION>700</ALIGNMENT_DURATION>
+    <TRANSITION_DURATION>25</TRANSITION_DURATION>
+    <HW_DEAD_TIME_NS>1000</HW_DEAD_TIME_NS>
+    <VBUS_PARTITIONING_FACTOR>0.04</VBUS_PARTITIONING_FACTOR>
+    <RSHUNT>0.01</RSHUNT>
+    <AMPLIFICATION_GAIN>16.5</AMPLIFICATION_GAIN>
+    <TNOIS_NS>700</TNOIS_NS>
+    <TRISE_NS>1800</TRISE_NS>
+    <Signals />
+  </Mcu>
+  <Monitor>
+    <Signals>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>1</ShowIndex>
+        <Id>f010</Id>
+        <Name>PC</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>MCU Project Code, eg, "25B1"</Description>
+        <Length>16</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>2</ShowIndex>
+        <Id>f186</Id>
+        <Name>MCU_DIAG_LEVEL</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>2</Type>
+        <Description>The ECU diagnostic access level</Description>
+        <Length>1</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>3</ShowIndex>
+        <Id>f187</Id>
+        <Name>PN</Name>
+        <Writable>true</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>ECU Part Number, eg, "MCU-1234"</Description>
+        <Length>16</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>4</ShowIndex>
+        <Id>f18b</Id>
+        <Name>PD</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>8</Type>
+        <Description>ECU product date, eg. "20250501"</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>5</ShowIndex>
+        <Id>f18c</Id>
+        <Name>PROG_DATE</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>8</Type>
+        <Description>ECU product date, eg. "20250910"</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>6</ShowIndex>
+        <Id>f18d</Id>
+        <Name>SERIAL_NUM</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>2</Type>
+        <Description>ECU serial number.</Description>
+        <Length>1</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>7</ShowIndex>
+        <Id>f18e</Id>
+        <Name>CD</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>8</Type>
+        <Description>ECU software compilation Date.eg. "20251016"</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>8</ShowIndex>
+        <Id>f18f</Id>
+        <Name>DP</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>MCU diagnostic protocol version.</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>9</ShowIndex>
+        <Id>f188</Id>
+        <Name>CP</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>MCU communication protocol version.</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>10</ShowIndex>
+        <Id>f193</Id>
+        <Name>HW_VER</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>ECU hardware version, eg. "A01"</Description>
+        <Length>16</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>11</ShowIndex>
+        <Id>f195</Id>
+        <Name>FW_VER</Name>
+        <Writable>true</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>The version of version, eg."xx.xx.xx"</Description>
+        <Length>16</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>12</ShowIndex>
+        <Id>f196</Id>
+        <Name>BOOT_FW_VER</Name>
+        <Writable>true</Writable>
+        <Unit>N/A</Unit>
+        <Type>0</Type>
+        <Description>The version of version, eg."xx.xx.xx"</Description>
+        <Length>16</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>13</ShowIndex>
+        <Id>701</Id>
+        <Name>MOTOR_STATE</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>2</Type>
+        <Description>The controller state</Description>
+        <Length>1</Length>
+        <Offset>1</Offset>
+        <Table>
+          <Items>
+            <item Key="0" Value="ICL_WAIT" />
+            <item Key="1" Value="IDLE" />
+            <item Key="2" Value="ALIGNMENT" />
+            <item Key="3" Value="CHARGING" />
+            <item Key="4" Value="CALIBRATION" />
+            <item Key="5" Value="START" />
+            <item Key="6" Value="SWITCH_OVER" />
+            <item Key="7" Value="RUN" />
+            <item Key="8" Value="STOP" />
+            <item Key="9" Value="FAULT_NOW" />
+            <item Key="10" Value="FAULT_OVER" />
+            <item Key="11" Value="WAIT_STOP" />
+          </Items>
+        </Table>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>14</ShowIndex>
+        <Id>702</Id>
+        <Name>MOTOR_MODE</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>2</Type>
+        <Description>The motor control mode</Description>
+        <Length>1</Length>
+        <Offset>1</Offset>
+        <Table>
+          <Items>
+            <item Key="3" Value="SPEED" />
+            <item Key="4" Value="TORQUE" />
+            <item Key="7" Value="POSITION" />
+          </Items>
+        </Table>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>15</ShowIndex>
+        <Id>703</Id>
+        <Name>MCU FAULT</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>3</Type>
+        <Description>The current fault of the MCU</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+        <Table>
+          <Items>
+            <item Key="0" Value="None" />
+            <item Key="1" Value="Duration" />
+            <item Key="2" Value="OverVoltage" />
+            <item Key="4" Value="UnderVoltage" />
+            <item Key="8" Value="OverCurrent" />
+            <item Key="16" Value="OpenPhase" />
+            <item Key="32" Value="DriverProtection" />
+            <item Key="64" Value="McuOverTemp" />
+            <item Key="128" Value="MotorOverTemp" />
+            <item Key="256" Value="Encoder" />
+            <item Key="512" Value="McuTempSensor" />
+            <item Key="1024" Value="MotorTempSensor" />
+            <item Key="2048" Value="SoftwareError" />
+            <item Key="4096" Value="StartUp" />
+          </Items>
+        </Table>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>16</ShowIndex>
+        <Id>704</Id>
+        <Name>MCU_TEMP</Name>
+        <Writable>false</Writable>
+        <Unit>Celsius</Unit>
+        <Type>4</Type>
+        <Description>The controller temperature</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>17</ShowIndex>
+        <Id>705</Id>
+        <Name>MCU_ACC</Name>
+        <Writable>false</Writable>
+        <Unit>Percentage</Unit>
+        <Type>3</Type>
+        <Description>The controller accelerate</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>18</ShowIndex>
+        <Id>708</Id>
+        <Name>MCU_ACC_MAX</Name>
+        <Writable>false</Writable>
+        <Unit>Percentage</Unit>
+        <Type>3</Type>
+        <Description>The controller's maximum acceleration</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>19</ShowIndex>
+        <Id>709</Id>
+        <Name>MCU_ACC_MIN</Name>
+        <Writable>false</Writable>
+        <Unit>Percentage</Unit>
+        <Type>3</Type>
+        <Description>The controller's minimum acceleration</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>21</ShowIndex>
+        <Id>711</Id>
+        <Name>I_U</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured U phase current</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>22</ShowIndex>
+        <Id>711</Id>
+        <Name>I_V</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured V phase current</Description>
+        <Length>2</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>23</ShowIndex>
+        <Id>711</Id>
+        <Name>I_W</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured W phase current</Description>
+        <Length>2</Length>
+        <Offset>5</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>24</ShowIndex>
+        <Id>712</Id>
+        <Name>I_ALPHA</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured I Alpha current</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>25</ShowIndex>
+        <Id>712</Id>
+        <Name>I_BETA</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured I Beta current</Description>
+        <Length>2</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>26</ShowIndex>
+        <Id>713</Id>
+        <Name>I_Q</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured Iq current</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>27</ShowIndex>
+        <Id>713</Id>
+        <Name>I_D</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Measured Id current</Description>
+        <Length>2</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>28</ShowIndex>
+        <Id>714</Id>
+        <Name>REF_I_Q</Name>
+        <Writable>true</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Ref Iq current</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>29</ShowIndex>
+        <Id>714</Id>
+        <Name>REF_I_D</Name>
+        <Writable>true</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Ref Id current</Description>
+        <Length>2</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>30</ShowIndex>
+        <Id>715</Id>
+        <Name>V_ALPHA</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>7</Type>
+        <Description>Measured Alpha voltage</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>31</ShowIndex>
+        <Id>715</Id>
+        <Name>V_BETA</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>7</Type>
+        <Description>Measured Beta voltage</Description>
+        <Length>4</Length>
+        <Offset>5</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>32</ShowIndex>
+        <Id>716</Id>
+        <Name>V_Q</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>7</Type>
+        <Description>Measured Vq voltage</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>33</ShowIndex>
+        <Id>716</Id>
+        <Name>V_D</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>7</Type>
+        <Description>Measured Vd voltage</Description>
+        <Length>4</Length>
+        <Offset>5</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>34</ShowIndex>
+        <Id>717</Id>
+        <Name>VBUS</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>7</Type>
+        <Description>Bus voltage</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>35</ShowIndex>
+        <Id>909</Id>
+        <Name>CBUS</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Bus Current</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>36</ShowIndex>
+        <Id>718</Id>
+        <Name>FLUX_WEAK</Name>
+        <Writable>false</Writable>
+        <Unit>%</Unit>
+        <Type>3</Type>
+        <Description>Measured motor flux weaken percentage</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>37</ShowIndex>
+        <Id>719</Id>
+        <Name>REF_FLUX_WEAK</Name>
+        <Writable>true</Writable>
+        <Unit>%</Unit>
+        <Type>3</Type>
+        <Description>Refmotor flux weaken percentage value</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>38</ShowIndex>
+        <Id>720</Id>
+        <Name>Voltage Amplitude</Name>
+        <Writable>false</Writable>
+        <Unit>V</Unit>
+        <Type>3</Type>
+        <Description>The modulus of the VQ and VD</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>39</ShowIndex>
+        <Id>721</Id>
+        <Name>BUS_CURR_LIMIT</Name>
+        <Writable>true</Writable>
+        <Unit>A</Unit>
+        <Type>3</Type>
+        <Description>The bus current limiting value</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>40</ShowIndex>
+        <Id>801</Id>
+        <Name>ENC_EANGLE</Name>
+        <Writable>false</Writable>
+        <Unit>Degree</Unit>
+        <Type>4</Type>
+        <Description>Encoder electrical angle</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>41</ShowIndex>
+        <Id>802</Id>
+        <Name>ENC_SPEED</Name>
+        <Writable>false</Writable>
+        <Unit>RPM</Unit>
+        <Type>4</Type>
+        <Description>Encoder speed</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>42</ShowIndex>
+        <Id>803</Id>
+        <Name>HALL_EANGLE</Name>
+        <Writable>false</Writable>
+        <Unit>Degree</Unit>
+        <Type>3</Type>
+        <Description>Hall electrical angle</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>43</ShowIndex>
+        <Id>804</Id>
+        <Name>HALL_SPEED</Name>
+        <Writable>false</Writable>
+        <Unit>RPM</Unit>
+        <Type>4</Type>
+        <Description>Hall speed</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>44</ShowIndex>
+        <Id>805</Id>
+        <Name>ENC_PWM_EANGLE</Name>
+        <Writable>false</Writable>
+        <Unit>Degree</Unit>
+        <Type>4</Type>
+        <Description>Encoder electrical angle/PWM</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>45</ShowIndex>
+        <Id>806</Id>
+        <Name>ENC_PWM_SPEED</Name>
+        <Writable>false</Writable>
+        <Unit>RPM</Unit>
+        <Type>4</Type>
+        <Description>Measured motor speed/PWM</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>46</ShowIndex>
+        <Id>901</Id>
+        <Name>MOTOR_TEMP</Name>
+        <Writable>false</Writable>
+        <Unit>Celsius</Unit>
+        <Type>4</Type>
+        <Description>The motor temperature</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>47</ShowIndex>
+        <Id>902</Id>
+        <Name>MOTOR_POWER</Name>
+        <Writable>false</Writable>
+        <Unit>W</Unit>
+        <Type>7</Type>
+        <Description>The motor current power</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>48</ShowIndex>
+        <Id>903</Id>
+        <Name>MOTOR_SPEED</Name>
+        <Writable>false</Writable>
+        <Unit>RPM</Unit>
+        <Type>4</Type>
+        <Description>Measured motor speed</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>49</ShowIndex>
+        <Id>904</Id>
+        <Name>REF_MOTOR_SPEED</Name>
+        <Writable>true</Writable>
+        <Unit>RPM</Unit>
+        <Type>4</Type>
+        <Description>Ref motor speed value</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>50</ShowIndex>
+        <Id>905</Id>
+        <Name>MOTOR_POS</Name>
+        <Writable>false</Writable>
+        <Unit>rad</Unit>
+        <Type>4</Type>
+        <Description>Measured motor position</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>51</ShowIndex>
+        <Id>906</Id>
+        <Name>MOTOR_POS_REF</Name>
+        <Writable>true</Writable>
+        <Unit>rad</Unit>
+        <Type>4</Type>
+        <Description>Ref motor position value</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>52</ShowIndex>
+        <Id>a01</Id>
+        <Name>CPU_LOAD</Name>
+        <Writable>false</Writable>
+        <Unit>%</Unit>
+        <Type>3</Type>
+        <Description>CPU load</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>53</ShowIndex>
+        <Id>a02</Id>
+        <Name>CPU_MAX_LOAD</Name>
+        <Writable>false</Writable>
+        <Unit>%</Unit>
+        <Type>3</Type>
+        <Description>CPU max load</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>54</ShowIndex>
+        <Id>a03</Id>
+        <Name>CPU_MIN_LOAD</Name>
+        <Writable>false</Writable>
+        <Unit>%</Unit>
+        <Type>3</Type>
+        <Description>CPU min load</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>55</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KP Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default torque control loop proportional gain</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>56</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KP Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Torque control loop proportional gain driver</Description>
+        <Length>4</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>57</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KI Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default torque control loop integral gain</Description>
+        <Length>2</Length>
+        <Offset>7</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>58</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KI Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Torque control loop integral driver</Description>
+        <Length>4</Length>
+        <Offset>9</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>59</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KD Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default torque control loop differential gain</Description>
+        <Length>2</Length>
+        <Offset>13</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>60</ShowIndex>
+        <Id>b01</Id>
+        <Name>Torque KD Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Torque control loop differential driver</Description>
+        <Length>4</Length>
+        <Offset>15</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>61</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KP Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux control loop proportional gain</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>62</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KP Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux control loop proportional gain driver</Description>
+        <Length>4</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>63</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KI Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux control loop integral gain</Description>
+        <Length>2</Length>
+        <Offset>7</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>64</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KI Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux control loop integral driver</Description>
+        <Length>4</Length>
+        <Offset>9</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>65</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KD Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux control loop differential gain</Description>
+        <Length>2</Length>
+        <Offset>13</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>66</ShowIndex>
+        <Id>b02</Id>
+        <Name>Flux KD Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux control loop differential driver</Description>
+        <Length>4</Length>
+        <Offset>15</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>67</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KP Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default speed control loop proportional gain</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>68</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KP Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Speed control loop proportional gain driver</Description>
+        <Length>4</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>69</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KI Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default speed control loop integral gain</Description>
+        <Length>2</Length>
+        <Offset>7</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>70</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KI Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Speed control loop integral driver</Description>
+        <Length>4</Length>
+        <Offset>9</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>71</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KD Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default speed control loop differential gain</Description>
+        <Length>2</Length>
+        <Offset>13</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>72</ShowIndex>
+        <Id>b03</Id>
+        <Name>Speed KD Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Speed control loop differential driver</Description>
+        <Length>4</Length>
+        <Offset>15</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>73</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KP Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux Weak control loop proportional gain</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>74</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KP Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux Weak control loop proportional gain driver</Description>
+        <Length>4</Length>
+        <Offset>3</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>75</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KI Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux Weak control loop integral gain</Description>
+        <Length>2</Length>
+        <Offset>7</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>76</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KI Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux Weak control loop integral driver</Description>
+        <Length>4</Length>
+        <Offset>9</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>77</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KD Gain</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>4</Type>
+        <Description>Default flux Weak control loop differential gain</Description>
+        <Length>2</Length>
+        <Offset>13</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>78</ShowIndex>
+        <Id>b05</Id>
+        <Name>Flux Weak KD Driver</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>6</Type>
+        <Description>Flux Weak control loop differential driver</Description>
+        <Length>4</Length>
+        <Offset>15</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>79</ShowIndex>
+        <Id>720</Id>
+        <Name>U_Offset</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>5</Type>
+        <Description>U offset</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>80</ShowIndex>
+        <Id>720</Id>
+        <Name>V_Offset</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>5</Type>
+        <Description>V offset</Description>
+        <Length>4</Length>
+        <Offset>5</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>81</ShowIndex>
+        <Id>720</Id>
+        <Name>W_Offset</Name>
+        <Writable>false</Writable>
+        <Unit>N/A</Unit>
+        <Type>5</Type>
+        <Description>W offset</Description>
+        <Length>4</Length>
+        <Offset>9</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>false</Poll>
+        <Plot>false</Plot>
+        <ShowIndex>82</ShowIndex>
+        <Id>908</Id>
+        <Name>MTR Align Torque</Name>
+        <Writable>false</Writable>
+        <Unit>A</Unit>
+        <Type>4</Type>
+        <Description>Motor align torque</Description>
+        <Length>2</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+      <SignalModel>
+        <Poll>true</Poll>
+        <Plot>true</Plot>
+        <ShowIndex>20</ShowIndex>
+        <Id>710</Id>
+        <Name>ACC Opening</Name>
+        <Writable>false</Writable>
+        <Unit>%</Unit>
+        <Type>4</Type>
+        <Description>The controller accelerate</Description>
+        <Length>4</Length>
+        <Offset>1</Offset>
+      </SignalModel>
+    </Signals>
+  </Monitor>
+  <Firmware>
+    <ImageFile>E:\360MoveData\Users\sophi\Desktop\application.bin</ImageFile>
+    <StartAddress>0</StartAddress>
+  </Firmware>
+</MotorStudioModel>

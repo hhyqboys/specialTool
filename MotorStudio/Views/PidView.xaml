@@ -1,0 +1,144 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.PidView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mvvm="clr-namespace:Sumarte.Mvvm.Controls;assembly=mvvm"
+    xmlns:util="clr-namespace:Sumarte.MotorStudio.Utilities"
+    d:Background="White"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Loaded="PidLoaded"
+    mc:Ignorable="d">
+    <Grid x:Name="rootGrid">
+        <Grid.RowDefinitions>
+            <!--  ListView 占满剩余空间  -->
+            <RowDefinition Height="*" />
+            <!--  按钮放在底部  -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--#region  信号  -->
+        <ListView
+            Grid.Row="0"
+            AllowDrop="True"
+            ItemsSource="{Binding SignalsView}"
+            Style="{StaticResource xListView}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="70" Header="{util:Lang Key=PidView_Column_Id}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource Brush.BrandDark}"
+                                    Text="{Binding Id, StringFormat=0x{0:X4}}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="170" Header="{util:Lang Key=PidView_Column_SignalName}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="{Binding Name}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="150" Header="{util:Lang Key=PidView_Column_Value}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox
+                                    MinWidth="118"
+                                    Padding="8,4"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="80" Header="{util:Lang Key=PidView_Column_Unit}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource Brush.TextSecondary}"
+                                    Text="{Binding Unit}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="60" Header="{util:Lang Key=PidView_Column_Type}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource Brush.TextSecondary}"
+                                    Text="{Binding Type}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="230" Header="{util:Lang Key=PidView_Column_Description}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource Brush.TextSecondary}"
+                                    Text="{Binding Description}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="190" Header="{util:Lang Key=PidView_Column_Operation}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Width="80"
+                                        Command="{Binding DataContext.ReadSigCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{util:Lang Key=PidView_Btn_Read}"
+                                        Style="{StaticResource xButton}"
+                                        Visibility="{Binding IsRead, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <Button
+                                        Width="80"
+                                        Command="{Binding DataContext.WriteSigCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{util:Lang Key=PidView_Btn_Write}"
+                                        Style="{StaticResource xButton}"
+                                        Visibility="{Binding IsWrite, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!--  底部操作区  -->
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="120"
+                Command="{Binding RestoreDefault}"
+                CommandParameter="FWC"
+                Content="{util:Lang Key=PidView_Btn_ResetDefault}"
+                Style="{StaticResource xButton}" />
+            <Button
+                Width="120"
+                Command="{Binding ReadAllSignals}"
+                CommandParameter="FWC"
+                Content="{util:Lang Key=PidView_Btn_ReadAll}"
+                Style="{StaticResource xButton}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

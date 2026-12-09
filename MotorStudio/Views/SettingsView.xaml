@@ -1,0 +1,214 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.SettingsVierw"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:Sumarte.MotorStudio.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <converters:IntToStringConverter x:Key="IntToStringConverter" />
+        <LinearGradientBrush x:Key="xForeground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="#1E54C2" />
+            <GradientStop Offset="1.0" Color="#072A77" />
+        </LinearGradientBrush>
+        <Style x:Key="xIcon" TargetType="{x:Type icon:PackIconBase}">
+            <Setter Property="Foreground" Value="{StaticResource xForeground}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <!--  新增：禁用状态 Trigger  -->
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="#808080" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <!--<TabControl>
+            <TabItem Header="sensor" Style="{StaticResource xTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel
+                        Grid.Row="0"
+                        HorizontalAlignment="Left"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource xTextLabel}"
+                            Text="COM" />
+                        <ComboBox
+                            MinWidth="100"
+                            Margin="0,0,5,0"
+                            VerticalAlignment="Center"
+                            ItemsSource="{Binding DevInfos}"
+                            SelectedItem="{Binding SelectedDevInfo}" />
+                        <Button
+                            Margin="0,0,5,0"
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding ScanAction}"
+                            Content="Scan" />
+                        <Button
+                            Margin="0,0,5,0"
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding ConnectedAction}"
+                            Content="{Binding ConnectedLabel}" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="LinkControl" Style="{StaticResource xTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <GroupBox Header="Enable parameter" Style="{StaticResource xGroupBox}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Text="LinkControl" />
+                                <mah:ToggleSwitch
+                                    IsOn="{Binding isLinkControl}"
+                                    OffContent="Off"
+                                    OnContent="On" />
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="Can mode parameter" Style="{StaticResource xGroupBox}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Text="Can mode" />
+                                <mah:ToggleSwitch
+                                    IsOn="{Binding CanMode}"
+                                    OffContent="Can"
+                                    OnContent="CanFD" />
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="CanFD parameter" Style="{StaticResource xGroupBox}">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        Text="BaudRate" />
+                                    <ComboBox
+                                        MinWidth="100"
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        ItemsSource="{Binding Source={StaticResource Settings}, Path=Default.CanBaudrateList}"
+                                        SelectedItem="{Binding CanFDBaudrate, Converter={StaticResource IntToStringConverter}}" />
+                                    <TextBlock
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        Text="HighSpeedBaudRate" />
+                                    <ComboBox
+                                        MinWidth="100"
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        ItemsSource="{Binding Source={StaticResource Settings}, Path=Default.CanFDHighSpeedBaudRateList}"
+                                        SelectedItem="{Binding CanFDHighSpeedBaudRate, Converter={StaticResource IntToStringConverter}}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Can parameter" Style="{StaticResource xGroupBox}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5"
+                                    VerticalAlignment="Center"
+                                    Text="BaudRate" />
+                                <ComboBox
+                                    MinWidth="100"
+                                    Margin="5"
+                                    VerticalAlignment="Center"
+                                    ItemsSource="{Binding Source={StaticResource Settings}, Path=Default.CanBaudrateList}"
+                                    SelectedItem="{Binding CanBaudrate, Converter={StaticResource IntToStringConverter}}" />
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Serial port parameter" Style="{StaticResource xGroupBox}">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        Text="BaudRate" />
+                                    <ComboBox
+                                        MinWidth="100"
+                                        Margin="5"
+                                        VerticalAlignment="Center"
+                                        ItemsSource="{Binding Source={StaticResource Settings}, Path=Default.SerialBaudrateList}"
+                                        SelectedItem="{Binding SerialBaudrate, Converter={StaticResource IntToStringConverter}}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            Grid.Column="1"
+                            Margin="5"
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding SaveCommand}"
+                            ToolTip="save">
+                            <icon:PackIconPhosphorIcons Kind="FloppyDisk" Style="{StaticResource xIcon}" />
+                        </Button>
+                    </Grid>
+                </Grid>
+            </TabItem>-->
+        <!--<TabItem Header="Specific parameter configuration" Style="{StaticResource xTabItem}">-->
+        <!--<Grid>-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Vertical">
+
+            <GroupBox Header="RSHUNT" Style="{StaticResource xGroupBox}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Text="Value" />
+                        <TextBox
+                            x:Name="RshuntTextBox"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Text="{Binding RSHUNT, Mode=TwoWay}" />
+                        <Button
+                            Margin="0,0,5,0"
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding UpdateRshuntCommand}"
+                            CommandParameter="{Binding ElementName=RshuntTextBox}"
+                            Content="Scan" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+        <!--</Grid>
+            </TabItem>
+        </TabControl>-->
+    </Grid>
+</UserControl>

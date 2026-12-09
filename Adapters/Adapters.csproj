@@ -1,0 +1,152 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>Sumarte.Adapters</RootNamespace>
+		<AssemblyName>adapters</AssemblyName>
+		
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="InTheHand.BluetoothLE" Version="4.0.44" />
+		<PackageReference Include="System.Management" Version="9.0.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Mvvm\Mvvm.csproj" />
+		<ProjectReference Include="..\Protocols\Protocols.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="WinUSBNet">
+			<HintPath>Lib\x64\WinUSBNet.dll</HintPath>
+		</Reference>
+		<Reference Include="Xa1700_Sharp">
+			<HintPath>Lib\x64\Xa1700_Sharp.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Lib\x64\kerneldlls\devices_property\can.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\devices_property\candtu.ini">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\devices_property\device_locale_strings.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\devices_property\usbcanfd-100u.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\devices_property\usbcanfd-200u.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\dll_cfg.ini">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\kerneldlls\USBCANFD.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\LocationService.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\msvcp120.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\msvcp140.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\msvcp140d.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\msvcp_win.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\msvcr120.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\vbac.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\vcruntime140.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\vcruntime140d.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\vcruntime140_1.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\vcruntime140_1d.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\WinUSBNet.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\XA1700.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\Xa1700_Sharp.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x64\zlgcan.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\devices_property\can.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\devices_property\candtu.ini">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\devices_property\device_locale_strings.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\devices_property\usbcanfd-100u.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\devices_property\usbcanfd-200u.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\dll_cfg.ini">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\kerneldlls\USBCANFD.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\msvcp120.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\msvcp_win.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\msvcr120.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\vbac.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\XA1700.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Lib\x86\zlgcan.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+
+	<Target Name="CopyXA1700Dll" AfterTargets="Build">
+		<PropertyGroup>
+			<!-- 使用相对路径指定目标目录 -->
+			<SourceDllPath>Lib\x64\XA1700.dll</SourceDllPath>
+			<DestinationPath>bin\Release\net8.0-windows10.0.19041.0</DestinationPath>
+		</PropertyGroup>
+		<!-- 检查目标目录是否存在，如果不存在则创建 -->
+		<MakeDir Directories="$(DestinationPath)" Condition="!Exists('$(DestinationPath)')" />
+		<!-- 将源文件复制到目标目录 -->
+		<Copy SourceFiles="$(SourceDllPath)" DestinationFolder="$(DestinationPath)" />
+	</Target>
+	
+</Project>

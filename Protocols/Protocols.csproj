@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AssemblyName>protocols</AssemblyName>
+		<RootNamespace>Sumarte.Protocols</RootNamespace>
+		<Authors>edcer@sumarte.com</Authors>
+		<Company>Sumarte Technology</Company>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Serilog" Version="4.3.0" />
+		<PackageReference Include="System.IO.Ports" Version="9.0.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Ultilities\Ultilities.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Xa1700_Sharp">
+			<HintPath>..\Adapters\Lib\x64\Xa1700_Sharp.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+</Project>

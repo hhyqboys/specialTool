@@ -1,0 +1,695 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.TorqueView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:oxy="http://oxyplot.org/wpf"
+    d:DesignHeight="450"
+    d:DesignWidth="1200"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="xForeground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="#1E54C2" />
+            <GradientStop Offset="1.0" Color="#072A77" />
+        </LinearGradientBrush>
+        <Style x:Key="xIcon" TargetType="{x:Type icon:PackIconBase}">
+            <Setter Property="Foreground" Value="{StaticResource xForeground}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <!--  新增：禁用状态 Trigger  -->
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="#808080" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="20" Orientation="Vertical">
+            <!--#region button-->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding StartCommand}"
+                    ToolTip="Start">
+                    <icon:PackIconForkAwesome Kind="Play" Style="{StaticResource xIcon}" />
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding StopCommand}"
+                    ToolTip="Stop">
+                    <icon:PackIconPicolIcons Kind="BadgeStop" Style="{StaticResource xIcon}" />
+
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding OpenFileCommand}"
+                    ToolTip="Open File">
+                    <icon:PackIconRemixIcon Kind="FolderOpenLine" Style="{StaticResource xIcon}" />
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding SaveFileCommand}"
+                    ToolTip="Save File">
+                    <icon:PackIconFontaudio Kind="Save" Style="{StaticResource xIcon}" />
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding ExportFileCommand}"
+                    ToolTip="Export MTPA File">
+                    <icon:PackIconTypicons Kind="ExportOutline" Style="{StaticResource xIcon}" />
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding TorqueDrawCommand}"
+                    ToolTip="Draw MTPA line and create code">
+                    <icon:PackIconMaterial Kind="Draw" Style="{StaticResource xIcon}" />
+                </Button>
+                <Button
+                    Margin="5"
+                    Padding="5,3,5,3"
+                    VerticalAlignment="Center"
+                    Command="{Binding ExitCommand}"
+                    ToolTip="Draw MTPA line and create code">
+                    <icon:PackIconMaterial Kind="ExitToApp" Style="{StaticResource xIcon}" />
+                </Button>
+            </StackPanel>
+            <!--#endregion-->
+            <!--#region  打开文件地址-->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="FilePath:" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="{Binding FilePath}" />
+                </StackPanel>
+            </StackPanel>
+            <!--#endregion-->
+            <!--#region  读取数据-->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="MotorSpeed:" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="{Binding realTimeMotorSpeed}" />
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="rpm" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Torque:" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="{Binding Torque}" />
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="N·m" />
+                </StackPanel>
+            </StackPanel>
+            <!--#endregion-->
+            <!--#region  设置参数-->
+            <StackPanel Orientation="Vertical">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Motor Speed:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding MotorSpeed, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Speed Range:" />
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        FontWeight="ExtraBold"
+                        Text="±" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding SpeedRange, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="IqMax:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding IqMax, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="IdMin:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding IdMin, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Step:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Step, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Torque Tolerance" />
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        FontWeight="ExtraBold"
+                        Text="±" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Tolerance, Mode=TwoWay}" />
+
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="RefIq:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding RefIq, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="RefId:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding RefId, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="StartRefIq:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding StartRefIq, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="EndRefIq:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding EndRefIq, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="StartRefId:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding StartRefId, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="EndRefId:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding EndRefId, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Degree:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Degree, Mode=TwoWay}" />
+
+                </StackPanel>
+            </StackPanel>
+            <!--#endregion-->
+            <StackPanel Orientation="Horizontal">
+                <!--#region 查询IQ对应最大扭矩-->
+                <StackPanel Margin="0,0,0,5" Orientation="Vertical">
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="Torque inquiry:" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="StartRefIq:" />
+                        <TextBox
+                            Width="50"
+                            Margin="0,0,10,0"
+                            InputScope="Number"
+                            Text="{Binding StartMergeRefIq, Mode=TwoWay}" />
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="EndRefIq:" />
+                        <TextBlock
+                            Width="50"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="{Binding EndMergeRefIq, Mode=TwoWay}" />
+                        <Button
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding MergeCommand}"
+                            ToolTip="Merge">
+                            <icon:PackIconPhosphorIcons Kind="ArrowsMerge" Style="{StaticResource xIcon}" />
+                        </Button>
+                    </StackPanel>
+
+                </StackPanel>
+                <!--#endregion-->
+                <!--#region 合并操作项-->
+                <StackPanel Margin="30,0,0,5" Orientation="Vertical">
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="Merge:" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="StartRefIq:" />
+                        <TextBox
+                            Width="50"
+                            Margin="0,0,10,0"
+                            InputScope="Number"
+                            Text="{Binding StartMergeRefIq, Mode=TwoWay}" />
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="EndRefIq:" />
+                        <TextBox
+                            Width="50"
+                            Margin="0,0,10,0"
+                            InputScope="Number"
+                            Text="{Binding EndMergeRefIq, Mode=TwoWay}" />
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="StartRefId:" />
+                        <TextBox
+                            Width="50"
+                            Margin="0,0,10,0"
+                            InputScope="Number"
+                            Text="{Binding StartMergeRefId, Mode=TwoWay}" />
+                        <TextBlock
+                            Width="auto"
+                            Margin="0,0,10,0"
+                            Style="{StaticResource xTextLabel}"
+                            Text="EndRefId:" />
+                        <TextBox
+                            Width="50"
+                            Margin="0,0,10,0"
+                            InputScope="Number"
+                            Text="{Binding EndMergeRefId, Mode=TwoWay}" />
+
+                        <Button
+                            Padding="5,3,5,3"
+                            VerticalAlignment="Center"
+                            Command="{Binding MergeCommand}"
+                            ToolTip="Merge">
+                            <icon:PackIconPhosphorIcons Kind="ArrowsMerge" Style="{StaticResource xIcon}" />
+                        </Button>
+                    </StackPanel>
+
+                </StackPanel>
+                <!--#endregion-->
+            </StackPanel>
+            <!--#region 合并操作项-->
+            <StackPanel Margin="0,0,0,5" Orientation="Vertical">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Theoretical parameters:" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Ke:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Ke, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Lq:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Lq, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Ld:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,0"
+                        InputScope="Number"
+                        Text="{Binding Ld, Mode=TwoWay}" />
+                </StackPanel>
+
+            </StackPanel>
+            <!--#endregion-->
+            <!--#region PID 计算-->
+            <StackPanel Margin="0,0,0,5" Orientation="Vertical">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PID Parameters:" />
+                </StackPanel>
+                <WrapPanel Margin="0,0,0,5" Orientation="Horizontal">
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="BUS_VOLTAGE_V:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_BUS_VOLTAGE_V, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="REFERENCE_VOLTAGE:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_REFERENCE_VOLTAGE, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="RSHUNT:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_RSHUNT, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PidRs:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_Rs, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PidLq:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_Lq, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PidLd:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_Ld, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="Nominal Speed RPM:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_NOMINAL_SPEED_RPM, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PWM Frequency:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_PWM_FREQUENCY, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="PowerLevel:" />
+                    <ComboBox
+                        Width="110"
+                        Margin="0,0,10,10"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding PowerLevelItems}"
+                        SelectedIndex="{Binding PowerLevelIndex}"
+                        SelectedValuePath="Value" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="InertiaMomentSelect:" />
+                    <ComboBox
+                        Width="90"
+                        Margin="0,0,10,10"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding InertiaMomentSelectItems}"
+                        SelectedIndex="{Binding InertiaMomentSelIndex}"
+                        SelectedValuePath="Value" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="KPDP2_SPEED:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_KPDP2_SPEED, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="KIDP2_SPEED:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_KIDP2_SPEED, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="KPDP2_CURRENT:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_KPDP2_CURRENT, Mode=TwoWay}" />
+                    <TextBlock
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="KIDP2_CURRENT:" />
+                    <TextBox
+                        Width="50"
+                        Margin="0,0,10,10"
+                        InputScope="Number"
+                        Text="{Binding Pid_KIDP2_CURRENT, Mode=TwoWay}" />
+                    <Button
+                        Margin="0,0,10,10"
+                        Padding="5,3,5,3"
+                        VerticalAlignment="Center"
+                        Command="{Binding CalculateCurrentPIDCommand}"
+                        ToolTip="Calculate PID">
+                        <icon:PackIconPhosphorIcons Kind="MathOperationsLight" Style="{StaticResource xIcon}" />
+                    </Button>
+                </WrapPanel>
+
+                <!--#endregion-->
+            </StackPanel>
+            <!--#endregion-->
+            <!--#region  进度条-->
+            <StackPanel Margin="0,0,0,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar
+                        Width="auto"
+                        Height="5"
+                        Maximum="100"
+                        Minimum="0"
+                        Value="{Binding TorqueProcess}" />
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Width="auto"
+                        Margin="0,0,10,10"
+                        Style="{StaticResource xTextLabel}"
+                        Text="{Binding TorqueProcess, StringFormat={}{0:F2}%}" />
+                </Grid>
+
+
+            </StackPanel>
+            <!--#endregion-->
+
+
+
+        </StackPanel>
+        <!--#region  MotorMtpaGenerator-->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <!--  左侧代码区  -->
+                <ColumnDefinition Width="5" />
+                <!--  Splitter 专用列  -->
+                <ColumnDefinition Width="*" />
+                <!--  右侧图表区  -->
+            </Grid.ColumnDefinitions>
+
+            <!--  左侧：代码显示区  -->
+            <ScrollViewer
+                Grid.Column="0"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <TextBox
+                    Padding="8"
+                    AcceptsReturn="True"
+                    FontFamily="Consolas"
+                    FontSize="13"
+                    IsReadOnly="True"
+                    Text="{Binding GeneratedCode, Mode=OneWay}"
+                    TextWrapping="Wrap"
+                    VerticalScrollBarVisibility="Auto" />
+            </ScrollViewer>
+
+            <!--  拖拽条（经典灰色竖条）  -->
+            <GridSplitter
+                Grid.Column="1"
+                Width="5"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="#FFF0F0F0" />
+
+            <!--  右侧：MTPA 曲线图  -->
+            <oxy:PlotView
+                Grid.Column="2"
+                Background="#FFF8F8F8"
+                Model="{Binding MtpaPlotModel}" />
+        </Grid>
+        <!--#endregion-->
+    </Grid>
+</UserControl>

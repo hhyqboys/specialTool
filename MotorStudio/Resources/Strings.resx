@@ -1,0 +1,531 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PidView_Column_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="PidView_Column_SignalName" xml:space="preserve">
+    <value>信号名称</value>
+  </data>
+  <data name="PidView_Column_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="PidView_Column_Unit" xml:space="preserve">
+    <value>单位</value>
+  </data>
+  <data name="PidView_Column_Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="PidView_Column_Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="PidView_Btn_ResetDefault" xml:space="preserve">
+    <value>恢复默认值</value>
+  </data>
+  <data name="PidView_Btn_ReadAll" xml:space="preserve">
+    <value>读取所有信号</value>
+  </data>
+  <data name="PidView_Btn_Read" xml:space="preserve">
+    <value>读</value>
+  </data>
+  <data name="PidView_Btn_Write" xml:space="preserve">
+    <value>写</value>
+  </data>
+  <data name="PidView_Column_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="OfflineView_Btn_TurnCalibration" xml:space="preserve">
+    <value>油门校准</value>
+  </data>
+  <data name="OfflineView_Btn_HallSelfLearning" xml:space="preserve">
+    <value>相序学习</value>
+  </data>
+  <data name="OfflineView_Btn_MotorAlignment" xml:space="preserve">
+    <value>角度学习</value>
+  </data>
+  <data name="FirmwareView_Btn_SelectFile" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="FirmwareView_Tip_SelectFileTip" xml:space="preserve">
+    <value>升级程序</value>
+  </data>
+  <data name="FirmwareView_Tip_FileInfo" xml:space="preserve">
+    <value>导入文件元信息</value>
+  </data>
+  <data name="FirmwareView_Tip_SoftwareVersion" xml:space="preserve">
+    <value>软件版本号：</value>
+  </data>
+  <data name="FirmwareView_Tip_HardwareVersion" xml:space="preserve">
+    <value>硬件版本号:</value>
+  </data>
+  <data name="FirmwareView_Tip_ProjectName" xml:space="preserve">
+    <value>项目名称:</value>
+  </data>
+  <data name="FirmwareView_Tip_BinDate" xml:space="preserve">
+    <value>生成日期:</value>
+  </data>
+  <data name="FirmwareView_Btn_PrepareUpdate" xml:space="preserve">
+    <value>准备升级</value>
+  </data>
+  <data name="FirmwareView_Btn_StartUpdate" xml:space="preserve">
+    <value>开始升级</value>
+  </data>
+  <data name="MainWindow_Tip_CarModel" xml:space="preserve">
+    <value>车型</value>
+  </data>
+  <data name="MainWindow_Tip_Device" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="MainWindow_Tip_SerialPort" xml:space="preserve">
+    <value>串口</value>
+  </data>
+  <data name="MainWindow_Tip_BaudRate" xml:space="preserve">
+    <value>波特率</value>
+  </data>
+  <data name="MainWindow_Tip_CANMode" xml:space="preserve">
+    <value>CAN</value>
+  </data>
+  <data name="MainWindow_Tip_HighSpeedBaudRate" xml:space="preserve">
+    <value>高速波特率</value>
+  </data>
+  <data name="MainWindow_Tip_ElectronicControlDevice" xml:space="preserve">
+    <value>电控设备</value>
+  </data>
+  <data name="MainWindow_Tab_Configuration" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="MainWindow_Tab_Firmware" xml:space="preserve">
+    <value>升级</value>
+  </data>
+  <data name="MainWindow_Tab_Offline" xml:space="preserve">
+    <value>学习</value>
+  </data>
+  <data name="MainWindow_Tip_ReadFault" xml:space="preserve">
+    <value>读取故障</value>
+  </data>
+  <data name="MainWindow_Tip_AckFault" xml:space="preserve">
+    <value>清除故障</value>
+  </data>
+  <data name="MainWindow_WindowTitle" xml:space="preserve">
+    <value>配置软件</value>
+  </data>
+  <data name="MainWindow_Tip_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="OfflineView_Caption_Calibration" xml:space="preserve">
+    <value>标定</value>
+  </data>
+  <data name="OfflineView_Msg_ThrottleReleasePrompt" xml:space="preserve">
+    <value> 请完全松开油门，然后点击确定。如需取消标定，请点击取消</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationSuccess" xml:space="preserve">
+    <value>标定成功！</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationFailedFmt" xml:space="preserve">
+    <value> 标定失败，错误码：{0}，请重试。</value>
+  </data>
+  <data name="OfflineView_Msg_ThrottleFullPrompt" xml:space="preserve">
+    <value> 请完全拧到底（油门全开），然后点击确定。如需取消标定，请点击取消</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationComplete" xml:space="preserve">
+    <value>标定流程已完成！</value>
+  </data>
+  <data name="OfflineView_Msg_MotorAlignComplete" xml:space="preserve">
+    <value>电机校准完成！</value>
+  </data>
+  <data name="OfflineView_Msg_MotorUnbalanceFmt" xml:space="preserve">
+    <value> 角度 {0:F2}</value>
+  </data>
+  <data name="OfflineView_Msg_MotorAlignFailed" xml:space="preserve">
+    <value>电机校准失败。</value>
+  </data>
+  <data name="OfflineView_Msg_HallLearnSuccess" xml:space="preserve">
+    <value>相序自学成功</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_UVW" xml:space="preserve">
+    <value>UVW 序列为 UVW</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_UWV" xml:space="preserve">
+    <value> UVW 序列为 UWV</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_VUW" xml:space="preserve">
+    <value> UVW 序列为 VUW</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_VWU" xml:space="preserve">
+    <value>UVW 序列为 VWU</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_WUV" xml:space="preserve">
+    <value>UVW 序列为 WUV</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_WVU" xml:space="preserve">
+    <value>UVW 序列为 WVU</value>
+  </data>
+  <data name="OfflineView_Msg_OffsetAngleFmt" xml:space="preserve">
+    <value>偏移角度为 {0:F2}°</value>
+  </data>
+  <data name="OfflineView_Msg_HallLearnFailed" xml:space="preserve">
+    <value> 相序自学失败。</value>
+  </data>
+  <data name="OfflineView_Msg_HallConditionNotMet" xml:space="preserve">
+    <value> 相序自学条件未满足</value>
+  </data>
+  <data name="OfflineView_Msg_Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="OfflineView_Msg_Info" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="PidView_Msg_ReadPartialFailed" xml:space="preserve">
+    <value>读取信号失败，部分信号读取失败！</value>
+  </data>
+  <data name="PidView_Msg_ReadFailed" xml:space="preserve">
+    <value>读取信号失败</value>
+  </data>
+  <data name="PidView_Msg_WriteFailedFmt" xml:space="preserve">
+    <value>写入失败：{0}</value>
+  </data>
+  <data name="PidView_Msg_ReadCompleted" xml:space="preserve">
+    <value>读取操作完成</value>
+  </data>
+  <data name="FirmwareView_Title_SelectBinFile" xml:space="preserve">
+    <value>选择二进制文件</value>
+  </data>
+  <data name="FirmwareView_Filter_BinFile" xml:space="preserve">
+    <value>二进制文件 (.bin)|.bin</value>
+  </data>
+  <data name="FirmwareView_Msg_FileNotExist" xml:space="preserve">
+    <value>文件不存在。</value>
+  </data>
+  <data name="FirmwareView_Msg_OnlyBinSupported" xml:space="preserve">
+    <value>仅支持 .bin 文件。</value>
+  </data>
+  <data name="FirmwareView_Msg_GetSeedFailed" xml:space="preserve">
+    <value>获取密钥种子失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_SecurityUnlockFailed" xml:space="preserve">
+    <value> 安全解锁失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_EraseFailed" xml:space="preserve">
+    <value>擦除失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_DownloadRequestFailed" xml:space="preserve">
+    <value> 下载请求失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_DataTransmitFailed" xml:space="preserve">
+    <value>数据传输失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_CancelDownloadFailed" xml:space="preserve">
+    <value> 取消下载失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_CrcCheckFailed" xml:space="preserve">
+    <value>CRC 校验失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_CheckFailed" xml:space="preserve">
+    <value>校验失败！</value>
+  </data>
+  <data name="FirmwareView_Msg_UpdateFinished" xml:space="preserve">
+    <value>软件升级完成！</value>
+  </data>
+  <data name="Realtime_Title" xml:space="preserve">
+    <value>实时数据</value>
+  </data>
+  <data name="Realtime_MotorSpeed" xml:space="preserve">
+    <value>电机转速</value>
+  </data>
+  <data name="Realtime_BusCurrent" xml:space="preserve">
+    <value>母线电流</value>
+  </data>
+  <data name="Realtime_MotorTemp" xml:space="preserve">
+    <value>电机温度</value>
+  </data>
+  <data name="Realtime_McuTemp" xml:space="preserve">
+    <value>电控温度</value>
+  </data>
+  <data name="Realtime_Hint" xml:space="preserve">
+    <value>数据由蓝牙周期上报自动刷新，连接后无需再手动读取。</value>
+  </data>
+  <data name="Fault_HistoryFormat" xml:space="preserve">
+    <value>历史:0x{0:X}</value>
+  </data>
+  <data name="Fault_CurrentFormat" xml:space="preserve">
+    <value>当前:0x{0:X}</value>
+  </data>
+  <data name="Fault_Duration" xml:space="preserve">
+    <value>转把故障</value>
+  </data>
+  <data name="Fault_OverVolt" xml:space="preserve">
+    <value>过压</value>
+  </data>
+  <data name="Fault_UnderVolt" xml:space="preserve">
+    <value>欠压</value>
+  </data>
+  <data name="Fault_OverCurrent" xml:space="preserve">
+    <value>过流</value>
+  </data>
+  <data name="Fault_OpenPhase" xml:space="preserve">
+    <value>缺相</value>
+  </data>
+  <data name="Fault_DriverProtection" xml:space="preserve">
+    <value>驱动保护</value>
+  </data>
+  <data name="Fault_McuOverTemp" xml:space="preserve">
+    <value>电控过温</value>
+  </data>
+  <data name="Fault_MotorOverTemp" xml:space="preserve">
+    <value>电机过温</value>
+  </data>
+  <data name="Fault_Encoder" xml:space="preserve">
+    <value>编码器故障</value>
+  </data>
+  <data name="Fault_McuTempSensor" xml:space="preserve">
+    <value>电控温度传感器</value>
+  </data>
+  <data name="Fault_MotorTempSensor" xml:space="preserve">
+    <value>电机温度传感器</value>
+  </data>
+  <data name="Fault_MosfetHsShort" xml:space="preserve">
+    <value>MOS 上桥短路</value>
+  </data>
+  <data name="Fault_MosfetLsShort" xml:space="preserve">
+    <value>MOS 下桥短路</value>
+  </data>
+  <data name="Fault_LockedRotor" xml:space="preserve">
+    <value>堵转</value>
+  </data>
+  <data name="Fault_MosfetHs" xml:space="preserve">
+    <value>MOS 上桥故障</value>
+  </data>
+  <data name="Fault_MosfetLs" xml:space="preserve">
+    <value>MOS 下桥故障</value>
+  </data>
+  <data name="Realtime_Status_Idle" xml:space="preserve">
+    <value>待连接</value>
+  </data>
+  <data name="Realtime_Status_SignalDefFailed" xml:space="preserve">
+    <value>实时上报信号定义建立失败</value>
+  </data>
+  <data name="Realtime_Error_BuildSignals" xml:space="preserve">
+    <value>建立信号定义失败: {0}</value>
+  </data>
+  <data name="Realtime_Error_SignalsMissing" xml:space="preserve">
+    <value>信号定义未建立，无法启动自动上报</value>
+  </data>
+  <data name="Realtime_Error_OpenUds" xml:space="preserve">
+    <value>打开 UDS 失败，自动上报未启动</value>
+  </data>
+  <data name="Realtime_Status_Starting" xml:space="preserve">
+    <value>启动自动上报…</value>
+  </data>
+  <data name="Realtime_Status_Session" xml:space="preserve">
+    <value>自动上报：切换扩展会话…</value>
+  </data>
+  <data name="Realtime_Status_Defining" xml:space="preserve">
+    <value>自动上报：定义动态 DID…</value>
+  </data>
+  <data name="Realtime_Status_Start2a" xml:space="preserve">
+    <value>自动上报：启动周期上报…</value>
+  </data>
+  <data name="Realtime_Error_Define2c" xml:space="preserve">
+    <value>定义动态 DID(0xF2E3) 失败，自动上报未启动</value>
+  </data>
+  <data name="Realtime_Error_Start2a" xml:space="preserve">
+    <value>启动周期上报(0x2A)失败，自动上报未启动</value>
+  </data>
+  <data name="Realtime_Status_Running" xml:space="preserve">
+    <value>自动上报运行中（{0}）</value>
+  </data>
+  <data name="Realtime_Status_Stopped" xml:space="preserve">
+    <value>已停止，待连接</value>
+  </data>
+  <data name="Realtime_FrameCount" xml:space="preserve">
+    <value>已接收 {0} 帧</value>
+  </data>
+  <data name="Realtime_Err_Timeout" xml:space="preserve">
+    <value>无响应（超时）</value>
+  </data>
+  <data name="Realtime_Err_NoResponse" xml:space="preserve">
+    <value>{0} 无响应（超时）</value>
+  </data>
+  <data name="Realtime_Err_Rejected" xml:space="preserve">
+    <value>{0} 被拒：NRC 0x{1} {2}（响应 {3}）</value>
+  </data>
+  <data name="Realtime_Err_BadResponse" xml:space="preserve">
+    <value>{0} 响应异常：{1}</value>
+  </data>
+  <data name="Nrc_10" xml:space="preserve">
+    <value>通用拒绝(generalReject)</value>
+  </data>
+  <data name="Nrc_11" xml:space="preserve">
+    <value>服务不支持(serviceNotSupported)</value>
+  </data>
+  <data name="Nrc_12" xml:space="preserve">
+    <value>子功能不支持(subFunctionNotSupported)</value>
+  </data>
+  <data name="Nrc_13" xml:space="preserve">
+    <value>报文长度/格式错误(incorrectMessageLength)</value>
+  </data>
+  <data name="Nrc_21" xml:space="preserve">
+    <value>忙，请重试(busyRepeatRequest)</value>
+  </data>
+  <data name="Nrc_22" xml:space="preserve">
+    <value>条件不满足(conditionsNotCorrect)</value>
+  </data>
+  <data name="Nrc_24" xml:space="preserve">
+    <value>请求顺序错误(requestSequenceError)</value>
+  </data>
+  <data name="Nrc_25" xml:space="preserve">
+    <value>子网无响应(noResponseFromSubnet)</value>
+  </data>
+  <data name="Nrc_26" xml:space="preserve">
+    <value>故障阻止执行(failurePreventsExecution)</value>
+  </data>
+  <data name="Nrc_31" xml:space="preserve">
+    <value>请求超出范围(requestOutOfRange)</value>
+  </data>
+  <data name="Nrc_33" xml:space="preserve">
+    <value>安全访问被拒(securityAccessDenied)</value>
+  </data>
+  <data name="Nrc_35" xml:space="preserve">
+    <value>密钥无效(invalidKey)</value>
+  </data>
+  <data name="Nrc_36" xml:space="preserve">
+    <value>尝试次数超限(exceedNumberOfAttempts)</value>
+  </data>
+  <data name="Nrc_37" xml:space="preserve">
+    <value>延时未到(requiredTimeDelayNotExpired)</value>
+  </data>
+  <data name="Nrc_70" xml:space="preserve">
+    <value>上传下载被拒(uploadDownloadNotAccepted)</value>
+  </data>
+  <data name="Nrc_72" xml:space="preserve">
+    <value>编程失败(programmingFailure)</value>
+  </data>
+  <data name="Nrc_78" xml:space="preserve">
+    <value>响应挂起(requestPending)</value>
+  </data>
+  <data name="Nrc_7E" xml:space="preserve">
+    <value>当前会话不支持该子功能</value>
+  </data>
+  <data name="Nrc_7F" xml:space="preserve">
+    <value>当前会话不支持该服务</value>
+  </data>
+  <data name="Nrc_Unknown" xml:space="preserve">
+    <value>未知错误码</value>
+  </data>
+</root>

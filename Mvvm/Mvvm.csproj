@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>mvvm</AssemblyName>
+    <RootNamespace>Sumarte.Mvvm</RootNamespace>
+    <Authors>edcer@sumarte.com</Authors>
+    <Company>Sumarte Technology</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Configs\en-US\Cfig26G2-Qianxingjian.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26G2‑Qianxingjian.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26G6-Yuangen.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26G6‑Yuangen.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26G9-Magesiding 4KW.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26G9‑Magesiding 4KW.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26H2-Magesiding 2KW.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26H2‑Magesiding 2KW.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26H3-Fushidi.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26H3‑Fushidi.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26J5-Feiliangzhineng.xml" />
+    <None Remove="Resources\Configs\en-US\Cfig26J5‑Feiliangzhineng.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26G2-Qianxingjian.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26M6-Taizhoujinhao.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26G6-Yuangen.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26G9-Magesiding 4KW.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26H2-Magesiding 2KW.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26H3-Fushidi.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26B4-N2.xml" />
+    <EmbeddedResource Include="Resources\Configs\en-US\Cfig26J5-Feiliangzhineng.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26G2-乾行健.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26M6-台州劲好.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26G6-圆耕.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26G9-马格斯丁4KW.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26H2-马格斯丁2KW.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26H3-富士帝.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26B4-N2.xml" />
+    <EmbeddedResource Include="Resources\Configs\zh-CN\Cfig26J5-飞亮智能.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
+    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
+    <PackageReference Include="Serilog" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+</Project>

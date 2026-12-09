@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+	<Fragment>
+		<ComponentGroup Id="XA163" Directory="LIBFOLDER">
+			<?if $(sys.BUILDARCH)=x64?>
+			<!--<Component >
+				<File Source="Lib\x64\ICanDeviceManager.NetCore.dll"/>
+			</Component>-->
+
+			<Component >
+				<File Source="Lib\x64\XA1700.dll"/>
+			</Component>
+
+			<Component >
+				<File Source="Lib\x64\WinUSBNet.dll"/>
+			</Component>
+
+			<Component>
+				<File Source="lib\x64\msvcp140.dll" />
+			</Component>
+			<Component>
+				<File Source="lib\x64\vcruntime140.dll" />
+			</Component>
+			<Component>
+				<File Source="lib\x64\vcruntime140_1.dll" />
+			</Component>
+	
+			<?else ?>
+
+			<Component >
+				<File Source="Lib\x86\ICanDeviceManager.dll"/>
+			</Component>
+
+			<Component >
+				<File Source="Lib\x86\XA1700.dll"/>
+			</Component>
+
+			<Component >
+				<File Source="Lib\x86\Xa1700_Sharp.NetCore.dll"/>
+			</Component>
+
+			<Component >
+				<File Source="Lib\x86\WinUSBNet.dll"/>
+			</Component>
+
+			<Component>
+				<File Source="lib\x86\msvcp140.dll" />
+			</Component>
+			<Component>
+				<File Source="lib\x86\vcruntime140.dll" />
+			</Component>
+			<Component>
+				<File Source="lib\x86\vcruntime140_1.dll" />
+			</Component>
+
+			<?endif ?>
+		</ComponentGroup>
+	</Fragment>
+</Wix>

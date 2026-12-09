@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+		<ComponentGroup Id="ZlgAdapter" Directory="LIBFOLDER">
+			<?if $(sys.BUILDARCH)=x64?>
+			<Component >
+				<File Source="Lib\x64\zlgcan.dll"/>
+			</Component>
+			<Component  Subdirectory="kerneldlls">
+				<File Source="Lib\x64\kerneldlls\USBCANFD.dll"  />
+			</Component>
+			<Component Subdirectory="kerneldlls">
+				<File Source="Lib\x64\kerneldlls\dll_cfg.ini"/>
+			</Component>
+			<Component Subdirectory="kerneldlls\devices_property" >
+				<File Source="Lib\x64\kerneldlls\devices_property\can.xml"/>
+			</Component>
+			<Component  Subdirectory="kerneldlls\devices_property">
+				<File Source="Lib\x64\kerneldlls\devices_property\candtu.ini" />
+			</Component>
+			<Component  Subdirectory="kerneldlls\devices_property">
+				<File Source="Lib\x64\kerneldlls\devices_property\device_locale_strings.xml"/>
+			</Component>
+			<Component  Subdirectory="kerneldlls\devices_property">
+				<File Source="Lib\x64\kerneldlls\devices_property\usbcanfd-100u.xml"/>
+			</Component>
+			<Component  Subdirectory="kerneldlls\devices_property">
+				<File Source="Lib\x64\kerneldlls\devices_property\usbcanfd-200u.xml"/>
+			</Component>
+			<?else ?>
+			<Component >
+				<File Source="Lib\zlgcan.dll"/>
+			</Component>
+
+			
+			<?endif ?>
+		</ComponentGroup>
+  </Fragment>
+</Wix>

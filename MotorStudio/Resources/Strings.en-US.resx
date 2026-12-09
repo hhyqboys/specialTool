@@ -1,0 +1,531 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PidView_Column_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="PidView_Column_SignalName" xml:space="preserve">
+    <value>Signal Name</value>
+  </data>
+  <data name="PidView_Column_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="PidView_Column_Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="PidView_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="PidView_Column_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="PidView_Btn_ResetDefault" xml:space="preserve">
+    <value>Reset Defaults</value>
+  </data>
+  <data name="PidView_Btn_ReadAll" xml:space="preserve">
+    <value>Read All Signals</value>
+  </data>
+  <data name="PidView_Btn_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="PidView_Btn_Write" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="PidView_Column_Operation" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="OfflineView_Btn_TurnCalibration" xml:space="preserve">
+    <value>Throttle Calibration</value>
+  </data>
+  <data name="OfflineView_Btn_HallSelfLearning" xml:space="preserve">
+    <value>Hall Sequence Learning</value>
+  </data>
+  <data name="OfflineView_Btn_MotorAlignment" xml:space="preserve">
+    <value> Motor Alignment</value>
+  </data>
+  <data name="FirmwareView_Btn_SelectFile" xml:space="preserve">
+    <value>Select File</value>
+  </data>
+  <data name="FirmwareView_Tip_SelectFileTip" xml:space="preserve">
+    <value>Firmware File</value>
+  </data>
+  <data name="FirmwareView_Tip_FileInfo" xml:space="preserve">
+    <value>Imported File Info</value>
+  </data>
+  <data name="FirmwareView_Tip_SoftwareVersion" xml:space="preserve">
+    <value>Software Version:</value>
+  </data>
+  <data name="FirmwareView_Tip_HardwareVersion" xml:space="preserve">
+    <value>Hardware Version:</value>
+  </data>
+  <data name="FirmwareView_Tip_ProjectName" xml:space="preserve">
+    <value>Project Name:</value>
+  </data>
+  <data name="FirmwareView_Tip_BinDate" xml:space="preserve">
+    <value>Build Date:</value>
+  </data>
+  <data name="FirmwareView_Btn_PrepareUpdate" xml:space="preserve">
+    <value>Prepare Upgrade</value>
+  </data>
+  <data name="FirmwareView_Btn_StartUpdate" xml:space="preserve">
+    <value>Start Upgrade</value>
+  </data>
+  <data name="MainWindow_Tip_CarModel" xml:space="preserve">
+    <value>Vehicle Model</value>
+  </data>
+  <data name="MainWindow_Tip_Device" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="MainWindow_Tip_SerialPort" xml:space="preserve">
+    <value>Serial Port</value>
+  </data>
+  <data name="MainWindow_Tip_BaudRate" xml:space="preserve">
+    <value>Baud Rate</value>
+  </data>
+  <data name="MainWindow_Tip_CANMode" xml:space="preserve">
+    <value>CAN Mode</value>
+  </data>
+  <data name="MainWindow_Tip_HighSpeedBaudRate" xml:space="preserve">
+    <value>High-Speed Baud Rate</value>
+  </data>
+  <data name="MainWindow_Tip_ElectronicControlDevice" xml:space="preserve">
+    <value>ECU</value>
+  </data>
+  <data name="MainWindow_Tab_Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="MainWindow_Tab_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="MainWindow_Tab_Offline" xml:space="preserve">
+    <value>Offline Learning</value>
+  </data>
+  <data name="MainWindow_Tip_ReadFault" xml:space="preserve">
+    <value>Read Faults</value>
+  </data>
+  <data name="MainWindow_Tip_AckFault" xml:space="preserve">
+    <value>Clear Fault</value>
+  </data>
+  <data name="MainWindow_WindowTitle" xml:space="preserve">
+    <value>Configuration Tool</value>
+  </data>
+  <data name="MainWindow_Tip_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="OfflineView_Caption_Calibration" xml:space="preserve">
+    <value>Calibration</value>
+  </data>
+  <data name="OfflineView_Msg_ThrottleReleasePrompt" xml:space="preserve">
+    <value>Release the throttle completely, then click OK. To cancel calibration, click Cancel.</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationSuccess" xml:space="preserve">
+    <value>Calibration successful!</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationFailedFmt" xml:space="preserve">
+    <value>Calibration failed. Error code: {0}. Please try again.</value>
+  </data>
+  <data name="OfflineView_Msg_ThrottleFullPrompt" xml:space="preserve">
+    <value>Twist the throttle fully open, then click OK. To cancel calibration, click Cancel.</value>
+  </data>
+  <data name="OfflineView_Msg_CalibrationComplete" xml:space="preserve">
+    <value>Calibration procedure completed!</value>
+  </data>
+  <data name="OfflineView_Msg_MotorAlignComplete" xml:space="preserve">
+    <value>Motor alignment complete!</value>
+  </data>
+  <data name="OfflineView_Msg_MotorUnbalanceFmt" xml:space="preserve">
+    <value>Angle: {0:F2}</value>
+  </data>
+  <data name="OfflineView_Msg_MotorAlignFailed" xml:space="preserve">
+    <value> Motor alignment failed.</value>
+  </data>
+  <data name="OfflineView_Msg_HallLearnSuccess" xml:space="preserve">
+    <value>Hall sequence learning successful</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_UVW" xml:space="preserve">
+    <value>UVW sequence: UVW</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_UWV" xml:space="preserve">
+    <value>UVW sequence: UWV</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_VUW" xml:space="preserve">
+    <value>UVW sequence: VUW</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_VWU" xml:space="preserve">
+    <value> UVW sequence: VWU</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_WUV" xml:space="preserve">
+    <value>UVW sequence: WUV</value>
+  </data>
+  <data name="OfflineView_Msg_UvwSeq_WVU" xml:space="preserve">
+    <value>UVW sequence: WVU</value>
+  </data>
+  <data name="OfflineView_Msg_OffsetAngleFmt" xml:space="preserve">
+    <value> Offset angle: {0:F2}°</value>
+  </data>
+  <data name="OfflineView_Msg_HallLearnFailed" xml:space="preserve">
+    <value>Hall sequence learning failed.</value>
+  </data>
+  <data name="OfflineView_Msg_HallConditionNotMet" xml:space="preserve">
+    <value> Hall sequence learning conditions not met</value>
+  </data>
+  <data name="OfflineView_Msg_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="OfflineView_Msg_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="PidView_Msg_ReadPartialFailed" xml:space="preserve">
+    <value> Error reading signal, partial signal reading failed!</value>
+  </data>
+  <data name="PidView_Msg_ReadFailed" xml:space="preserve">
+    <value>Error reading signal</value>
+  </data>
+  <data name="PidView_Msg_WriteFailedFmt" xml:space="preserve">
+    <value> Write failed: {0}</value>
+  </data>
+  <data name="PidView_Msg_ReadCompleted" xml:space="preserve">
+    <value>Read operation completed</value>
+  </data>
+  <data name="FirmwareView_Title_SelectBinFile" xml:space="preserve">
+    <value>Select binary file</value>
+  </data>
+  <data name="FirmwareView_Filter_BinFile" xml:space="preserve">
+    <value>Binary file (.bin)|.bin</value>
+  </data>
+  <data name="FirmwareView_Msg_FileNotExist" xml:space="preserve">
+    <value>File does not exist.</value>
+  </data>
+  <data name="FirmwareView_Msg_OnlyBinSupported" xml:space="preserve">
+    <value>Only .bin files are supported.</value>
+  </data>
+  <data name="FirmwareView_Msg_GetSeedFailed" xml:space="preserve">
+    <value>Failed to obtain seed!</value>
+  </data>
+  <data name="FirmwareView_Msg_SecurityUnlockFailed" xml:space="preserve">
+    <value>Security unlock failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_EraseFailed" xml:space="preserve">
+    <value>Erase failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_DownloadRequestFailed" xml:space="preserve">
+    <value>Download request failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_DataTransmitFailed" xml:space="preserve">
+    <value> Data transmission failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_CancelDownloadFailed" xml:space="preserve">
+    <value>Failed to cancel download!</value>
+  </data>
+  <data name="FirmwareView_Msg_CrcCheckFailed" xml:space="preserve">
+    <value>CRC check failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_CheckFailed" xml:space="preserve">
+    <value>Check failed!</value>
+  </data>
+  <data name="FirmwareView_Msg_UpdateFinished" xml:space="preserve">
+    <value> The software update has finished!</value>
+  </data>
+  <data name="Realtime_Title" xml:space="preserve">
+    <value>Realtime data</value>
+  </data>
+  <data name="Realtime_MotorSpeed" xml:space="preserve">
+    <value>Motor speed</value>
+  </data>
+  <data name="Realtime_BusCurrent" xml:space="preserve">
+    <value>Bus current</value>
+  </data>
+  <data name="Realtime_MotorTemp" xml:space="preserve">
+    <value>Motor temperature</value>
+  </data>
+  <data name="Realtime_McuTemp" xml:space="preserve">
+    <value>Controller temperature</value>
+  </data>
+  <data name="Realtime_Hint" xml:space="preserve">
+    <value>Values are refreshed automatically by the Bluetooth periodic report after connecting; no manual read is required.</value>
+  </data>
+  <data name="Fault_HistoryFormat" xml:space="preserve">
+    <value>history:0x{0:X}</value>
+  </data>
+  <data name="Fault_CurrentFormat" xml:space="preserve">
+    <value>current:0x{0:X}</value>
+  </data>
+  <data name="Fault_Duration" xml:space="preserve">
+    <value>Throttle Abnormality</value>
+  </data>
+  <data name="Fault_OverVolt" xml:space="preserve">
+    <value>Over Volt</value>
+  </data>
+  <data name="Fault_UnderVolt" xml:space="preserve">
+    <value>Under Volt</value>
+  </data>
+  <data name="Fault_OverCurrent" xml:space="preserve">
+    <value>Over Current</value>
+  </data>
+  <data name="Fault_OpenPhase" xml:space="preserve">
+    <value>Open Phase</value>
+  </data>
+  <data name="Fault_DriverProtection" xml:space="preserve">
+    <value>Driver Protection</value>
+  </data>
+  <data name="Fault_McuOverTemp" xml:space="preserve">
+    <value>MCU Over Temp</value>
+  </data>
+  <data name="Fault_MotorOverTemp" xml:space="preserve">
+    <value>Motor Over Temp</value>
+  </data>
+  <data name="Fault_Encoder" xml:space="preserve">
+    <value>Encoder</value>
+  </data>
+  <data name="Fault_McuTempSensor" xml:space="preserve">
+    <value>MCU Temp Sensor</value>
+  </data>
+  <data name="Fault_MotorTempSensor" xml:space="preserve">
+    <value>Motor Temp Sensor</value>
+  </data>
+  <data name="Fault_MosfetHsShort" xml:space="preserve">
+    <value>Mosfet HS Short</value>
+  </data>
+  <data name="Fault_MosfetLsShort" xml:space="preserve">
+    <value>Mosfet LS Short</value>
+  </data>
+  <data name="Fault_LockedRotor" xml:space="preserve">
+    <value>Locked Rotor</value>
+  </data>
+  <data name="Fault_MosfetHs" xml:space="preserve">
+    <value>Mosfet HS</value>
+  </data>
+  <data name="Fault_MosfetLs" xml:space="preserve">
+    <value>Mosfet LS</value>
+  </data>
+  <data name="Realtime_Status_Idle" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Realtime_Status_SignalDefFailed" xml:space="preserve">
+    <value>Failed to build realtime signal definitions</value>
+  </data>
+  <data name="Realtime_Error_BuildSignals" xml:space="preserve">
+    <value>Failed to build signal definitions: {0}</value>
+  </data>
+  <data name="Realtime_Error_SignalsMissing" xml:space="preserve">
+    <value>Signal definitions missing; auto report not started</value>
+  </data>
+  <data name="Realtime_Error_OpenUds" xml:space="preserve">
+    <value>Failed to open UDS; auto report not started</value>
+  </data>
+  <data name="Realtime_Status_Starting" xml:space="preserve">
+    <value>Starting auto report…</value>
+  </data>
+  <data name="Realtime_Status_Session" xml:space="preserve">
+    <value>Auto report: switching diagnostic session…</value>
+  </data>
+  <data name="Realtime_Status_Defining" xml:space="preserve">
+    <value>Auto report: defining dynamic DID…</value>
+  </data>
+  <data name="Realtime_Status_Start2a" xml:space="preserve">
+    <value>Auto report: starting periodic report…</value>
+  </data>
+  <data name="Realtime_Error_Define2c" xml:space="preserve">
+    <value>Failed to define dynamic DID (0xF2E3); auto report not started</value>
+  </data>
+  <data name="Realtime_Error_Start2a" xml:space="preserve">
+    <value>Failed to start periodic report (0x2A); auto report not started</value>
+  </data>
+  <data name="Realtime_Status_Running" xml:space="preserve">
+    <value>Auto report running ({0})</value>
+  </data>
+  <data name="Realtime_Status_Stopped" xml:space="preserve">
+    <value>Stopped, disconnected</value>
+  </data>
+  <data name="Realtime_FrameCount" xml:space="preserve">
+    <value>{0} frames received</value>
+  </data>
+  <data name="Realtime_Err_Timeout" xml:space="preserve">
+    <value>No response (timeout)</value>
+  </data>
+  <data name="Realtime_Err_NoResponse" xml:space="preserve">
+    <value>{0} no response (timeout)</value>
+  </data>
+  <data name="Realtime_Err_Rejected" xml:space="preserve">
+    <value>{0} rejected: NRC 0x{1} {2} (response {3})</value>
+  </data>
+  <data name="Realtime_Err_BadResponse" xml:space="preserve">
+    <value>{0} unexpected response: {1}</value>
+  </data>
+  <data name="Nrc_10" xml:space="preserve">
+    <value>generalReject</value>
+  </data>
+  <data name="Nrc_11" xml:space="preserve">
+    <value>serviceNotSupported</value>
+  </data>
+  <data name="Nrc_12" xml:space="preserve">
+    <value>subFunctionNotSupported</value>
+  </data>
+  <data name="Nrc_13" xml:space="preserve">
+    <value>incorrectMessageLengthOrInvalidFormat</value>
+  </data>
+  <data name="Nrc_21" xml:space="preserve">
+    <value>busyRepeatRequest</value>
+  </data>
+  <data name="Nrc_22" xml:space="preserve">
+    <value>conditionsNotCorrect</value>
+  </data>
+  <data name="Nrc_24" xml:space="preserve">
+    <value>requestSequenceError</value>
+  </data>
+  <data name="Nrc_25" xml:space="preserve">
+    <value>noResponseFromSubnetComponent</value>
+  </data>
+  <data name="Nrc_26" xml:space="preserve">
+    <value>failurePreventsExecutionOfRequestedAction</value>
+  </data>
+  <data name="Nrc_31" xml:space="preserve">
+    <value>requestOutOfRange</value>
+  </data>
+  <data name="Nrc_33" xml:space="preserve">
+    <value>securityAccessDenied</value>
+  </data>
+  <data name="Nrc_35" xml:space="preserve">
+    <value>invalidKey</value>
+  </data>
+  <data name="Nrc_36" xml:space="preserve">
+    <value>exceedNumberOfAttempts</value>
+  </data>
+  <data name="Nrc_37" xml:space="preserve">
+    <value>requiredTimeDelayNotExpired</value>
+  </data>
+  <data name="Nrc_70" xml:space="preserve">
+    <value>uploadDownloadNotAccepted</value>
+  </data>
+  <data name="Nrc_72" xml:space="preserve">
+    <value>programmingFailure</value>
+  </data>
+  <data name="Nrc_78" xml:space="preserve">
+    <value>requestCorrectlyReceived-ResponsePending</value>
+  </data>
+  <data name="Nrc_7E" xml:space="preserve">
+    <value>subFunctionNotSupportedInActiveSession</value>
+  </data>
+  <data name="Nrc_7F" xml:space="preserve">
+    <value>serviceNotSupportedInActiveSession</value>
+  </data>
+  <data name="Nrc_Unknown" xml:space="preserve">
+    <value>unknownNrc</value>
+  </data>
+</root>

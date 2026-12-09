@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
+		<RootNamespace>Sumarte.MotorStudio</RootNamespace>
+		<ApplicationIcon>Resources\MotorStudio.ico</ApplicationIcon>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="Views\ToolView.xaml~RFd84e050.TMP" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="Resources\MotorStudio.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EasyModbusTCP" Version="5.6.0" />
+		<PackageReference Include="MahApps.Metro" Version="2.4.11" />
+		<PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.6" />
+		<PackageReference Include="OxyPlot.SkiaSharp.Wpf" Version="2.2.0" />
+		<PackageReference Include="Quicker.AvalonEdit" Version="6.3.1" />
+		<PackageReference Include="Serilog.Enrichers.Process" Version="3.0.0" />
+		<PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+		<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+		<PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="System.IO.Ports" Version="9.0.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Adapters\Adapters.csproj" />
+		<ProjectReference Include="..\Mvvm\Mvvm.csproj" />
+		<ProjectReference Include="..\Protocols\Protocols.csproj" />
+		<ProjectReference Include="..\Ultilities\Ultilities.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Properties\Settings.Designer.cs">
+			<DesignTimeSharedInput>True</DesignTimeSharedInput>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Settings.settings</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Strings.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Strings.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Resources\Strings.resx">
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Properties\Settings.settings">
+			<Generator>PublicSettingsSingleFileGenerator</Generator>
+			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
+		</None>
+	</ItemGroup>
+
+<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(Configuration)'=='Release'">
+	<Exec Command=".\Reactor\dotNET_Reactor.Console.exe -file $(TargetDir)MotorStudio.dll -targetfile $(TargetDir)MotorStudio.dll -antitamp 1 -anti_debug 1 -resourceencryption 1 -antistrong 1 -virtualization 1 -mapping_file 1 -short_strings 1 -all_params 1" />
+</Target>
+	
+</Project>

@@ -1,0 +1,1652 @@
+﻿<UserControl
+    x:Class="Sumarte.MotorStudio.Views.McuView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Sumarte.MotorStudio.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mvvm="clr-namespace:Sumarte.Mvvm.Controls;assembly=mvvm"
+    d:Background="White"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Loaded="McuLoaded"
+    mc:Ignorable="d">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10" Orientation="Vertical">
+            <!--  Table Header  -->
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Index" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Name" />
+                <TextBlock
+                    Width="150"
+                    Margin="0,0,40,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Value" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Unit" />
+                <TextBlock
+                    FontWeight="Bold"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Description" />
+            </StackPanel>
+
+            <!--  System Clock Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="1" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="System Clock Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding SysCLKFreq, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Hz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="System clock frequency in Hz" />
+            </StackPanel>
+
+            <!--  Timer Clock Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="2" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Timer Clock Divider" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding TimClockDivider, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Timer clock divider coefficient" />
+            </StackPanel>
+
+            <!--  ADV Timer Clock Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="3" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ADV Timer Clock Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding AdvTimClkMhz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="MHz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Advanced timer clock frequency in MHz" />
+            </StackPanel>
+
+            <!--  ADC Clock Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="4" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ADC Clock Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding AdcClkMhz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="MHz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="ADC clock frequency in MHz" />
+            </StackPanel>
+
+            <!--  Bus Voltage Software Filter Bandwidth Factor  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="5" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Bus Volt SW Filter Factor" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding VbusSwFilterBwFactor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Bus voltage software filter bandwidth factor" />
+            </StackPanel>
+
+            <!--  ADC Trigger Conversion Latency Cycles  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="6" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ADC Trigger Conversion Latency" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding AdcTrigConvLatencyCycles, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="cycles" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="ADC trigger conversion latency in cycles" />
+            </StackPanel>
+
+            <!--  ADC SAR Conversion Cycles  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="7" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ADC SAR Conversion Cycles" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding AdcSarCycles, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="cycles" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="ADC SAR conversion cycles" />
+            </StackPanel>
+
+            <!--  ADC Reference Voltage  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="8" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ADC Reference Voltage" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding AdcReferenceVoltage, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="V" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="ADC reference voltage in volts" />
+            </StackPanel>
+
+            <!--  System Tick Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="9" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="System Tick Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding SysTickFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Hz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="System tick frequency in Hz" />
+            </StackPanel>
+
+            <!--  HTMIN  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="10" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="HTMIN" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding Htmin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Minimum high-level time" />
+            </StackPanel>
+
+            <!--  TEMP Software Filter Bandwidth Factor  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="11" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="TEMP SW Filter Bandwidth Factor" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding TempSwFilterBwFactor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Temperature software filter bandwidth factor" />
+            </StackPanel>
+
+            <!--  Sampling Cycle Correction  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="12" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Sampling Cycle Correction" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding SamplingCycleCorrection, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="cycles" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Sampling cycle correction for STM32G431RBTx" />
+            </StackPanel>
+
+            <!--  Encoder Input Capture Filter  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="13" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Encoder Input Capture Filter" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding EncIcFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Encoder input capture filter value" />
+            </StackPanel>
+
+            <!--  Speed Measurement Errors Before Faults  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="14" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed Measurement Errors Before Faults" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding SsMeasErrorsBeforeFaults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Number of speed measurement errors before fault detection" />
+            </StackPanel>
+
+            <!--  Position Loop Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="15" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position Loop Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PositionLoopFrequencyHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Hz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop execution frequency in Hz" />
+            </StackPanel>
+
+            <!--  Encoder Average FIFO Depth  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="16" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Encoder Average FIFO Depth" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding EncAvrgFifoDepth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Depth of FIFO for averaging mechanical speed" />
+            </StackPanel>
+
+            <!--  PWM Frequency  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="17" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="PWM Frequency" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PwmFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Hz" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="PWM frequency in Hz" />
+            </StackPanel>
+
+            <!--  PWM Frequency Scaling  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="18" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="PWM Frequency Scaling" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PwmFreqScaling, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="PWM frequency scaling factor" />
+            </StackPanel>
+
+            <!--  Regulation Execution Rate  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="19" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Regulation Execution Rate" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding RegulationExecutionRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="PWM cycles" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Field-oriented control execution rate in PWM cycles" />
+            </StackPanel>
+
+            <!--  Default Control Mode  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="20" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Default Control Mode" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Text="{Binding DefaultControlMode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default control mode (speed control)" />
+            </StackPanel>
+
+            <!--  Torque KP Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="21" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KP Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidTorqueKpDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default torque control loop proportional gain" />
+            </StackPanel>
+
+            <!--  Torque KI Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="22" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KI Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidTorqueKiDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default torque control loop integral gain" />
+            </StackPanel>
+
+            <!--  Torque KD Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="23" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KD Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidTorqueKdDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default torque control loop differential gain" />
+            </StackPanel>
+
+            <!--  Torque KP Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="24" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KP Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidTorqueKpDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Torque control loop proportional gain divider" />
+            </StackPanel>
+
+            <!--  Torque KI Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="25" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KI Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidTorqueKiDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Torque control loop integral gain divider" />
+            </StackPanel>
+
+            <!--  Torque KD Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="26" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque KD Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidTorqueKdDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Torque control loop differential gain divider" />
+            </StackPanel>
+
+            <!--  Torque Differential Term Enabling  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="27" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Torque Differential Term Enabling" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidTorqueDiffTermEnabling, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Enable differential term for torque control loops" />
+            </StackPanel>
+
+            <!--  Flux KP Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="28" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KP Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidFluxKpDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default flux control loop proportional gain" />
+            </StackPanel>
+
+            <!--  Flux KI Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="29" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KI Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidFluxKiDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default flux control loop integral gain" />
+            </StackPanel>
+
+            <!--  Flux KD Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="30" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KD Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidFluxKdDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default flux control loop differential gain" />
+            </StackPanel>
+
+            <!--  Flux KP Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="31" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KP Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidFluxKpDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Flux control loop proportional gain divider" />
+            </StackPanel>
+
+            <!--  Flux KI Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="32" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KI Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidFluxKiDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Flux control loop integral gain divider" />
+            </StackPanel>
+
+            <!--  Flux KD Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="33" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux KD Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidFluxKdDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Flux control loop differential gain divider" />
+            </StackPanel>
+
+            <!--  Flux Differential Term Enabling  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="34" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Flux Differential Term Enabling" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidFluxDiffTermEnabling, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Enable differential term for flux control loops" />
+            </StackPanel>
+
+            <!--  Speed KP Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="35" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KP Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidSpeedKpDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default Speed control loop proportional gain" />
+            </StackPanel>
+
+            <!--  Speed KI Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="36" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KI Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidSpeedKiDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default Speed control loop integral gain" />
+            </StackPanel>
+
+            <!--  Speed KD Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="37" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KD Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidSpeedKdDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default Speed control loop integral gain" />
+            </StackPanel>
+
+            <!--  Speed KP Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="38" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KP Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidSpeedKpDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Speed control loop proportional gain divider" />
+            </StackPanel>
+
+            <!--  Speed KI Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="39" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KI Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidSpeedKiDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Speed control loop integral gain divider" />
+            </StackPanel>
+
+            <!--  Speed KD Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="40" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed KD Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidSpeedKdDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Speed control loop differential gain divider" />
+            </StackPanel>
+
+            <!--  Speed Control Differential Term Enabling  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="41" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Speed Control Differential Term Enabling" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidSpeedDiffTermEnabling, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Enable differential term for speed control loop" />
+            </StackPanel>
+
+            <!--  Position KP Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="42" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KP Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidPosKpDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default position control loop proportional gain" />
+            </StackPanel>
+
+            <!--  Position KI Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="43" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KI Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidPosKiDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default position control loop integral gain" />
+            </StackPanel>
+
+            <!--  Position KD Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="44" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KD Gain" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding PidPosKdDefault, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Default position control loop differential gain" />
+            </StackPanel>
+
+            <!--  Position KP Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="45" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KP Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidPosKpDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop proportional gain divider" />
+            </StackPanel>
+
+            <!--  Position KI Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="46" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KI Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidPosKiDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop integral gain divider" />
+            </StackPanel>
+
+            <!--  Position KD Divider  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="47" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position KD Divider" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="0"
+                        IsReadOnly="True"
+                        Operation="MultiplyDivide"
+                        Step="2"
+                        Wide="160"
+                        Value="{Binding PidPosKdDiv, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop differential gain divider" />
+            </StackPanel>
+
+            <!--  Position Control Angle Step  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="48" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position Control Angle Step" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding PidPosAngleStep, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="degrees" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop angle step in degrees" />
+            </StackPanel>
+
+            <!--  Position Control Movement Duration  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="49" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Position Control Movement Duration" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding PidPosMovDuration, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ms" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Position control loop movement duration in milliseconds" />
+            </StackPanel>
+
+            <!--  Overvoltage Protection Threshold  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="50" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Overvoltage Protection Threshold" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding OvVoltageThresholdV, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="V" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Overvoltage protection threshold in volts" />
+            </StackPanel>
+
+            <!--  Undervoltage Protection Threshold  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="51" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Undervoltage Protection Threshold" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding UdVoltageThresholdV, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="V" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Undervoltage protection threshold in volts" />
+            </StackPanel>
+
+            <!--  Alignment Duration  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="52" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Alignment Duration" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding AlignmentDuration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ms" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Encoder alignment duration in milliseconds" />
+            </StackPanel>
+
+            <!--  Transition Duration  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="53" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Transition Duration" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding TransitionDuration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ms" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Switch-over duration in milliseconds" />
+            </StackPanel>
+
+            <!--  Hardware Dead Time  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="54" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Hardware Dead Time" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding HwDeadTimeNs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ns" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Hardware dead time in nanoseconds" />
+            </StackPanel>
+
+            <!--  Bus Voltage Partitioning Factor  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="55" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Bus Voltage Partitioning Factor" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="2"
+                        Step="0.01"
+                        Wide="160"
+                        Value="{Binding VbusPartitioningFactor, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Bus voltage partitioning factor" />
+            </StackPanel>
+
+            <!--  Shunt Resistor Value  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="56" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Shunt Resistor Value" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="2"
+                        Step="0.01"
+                        Wide="160"
+                        Value="{Binding Rshunt, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Ohm" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Shunt resistor value in ohms" />
+            </StackPanel>
+
+            <!--  Amplification Gain  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="57" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Amplification Gain" />
+                <StackPanel
+                    Width="160"
+                    Margin="0,0,30,0"
+                    Orientation="Horizontal">
+                    <mvvm:Spinner
+                        Format="1"
+                        Step="0.1"
+                        Wide="160"
+                        Value="{Binding AmplificationGain, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="N/A" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Current sensing amplification gain" />
+            </StackPanel>
+
+            <!--  Noise Duration  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="58" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Noise Duration" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding TnoisNs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ns" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Noise duration in nanoseconds" />
+            </StackPanel>
+
+            <!--  Rise Time  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="50"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="59" />
+                <TextBlock
+                    Width="224"
+                    Margin="0,0,20,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="Rise Time" />
+                <TextBox
+                    Width="160"
+                    Margin="0,0,30,0"
+                    InputScope="Number"
+                    Text="{Binding TriseNs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Width="80"
+                    Margin="0,0,40,0"
+                    Style="{StaticResource xTextLabel}"
+                    Text="ns" />
+                <TextBlock Style="{StaticResource xTextLabel}" Text="Rise time in nanoseconds" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
