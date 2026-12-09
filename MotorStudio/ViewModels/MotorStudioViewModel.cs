@@ -1,4 +1,4 @@
-﻿
+
 using MotorStudio.Services;
 using Sumarte.Adapters.Models;
 using Sumarte.Adapters.ViewModels;
@@ -280,40 +280,57 @@ namespace Sumarte.MotorStudio.ViewModels
         }
 
         /// <summary>
-        /// 顶栏连接状态文案。
+        /// 醒目状态提示的级别，决定提示条配色。
         /// </summary>
-        private string _scannerStatusText = "未连接";
-        public string ScannerStatusText
+        public enum ScannerNoticeKind
         {
-            get => _scannerStatusText;
-            set
+            /// <summary>待机 / 已断开，灰色</summary>
+            Info,
+            /// <summary>连接或升级进行中，橙色</summary>
+            Busy,
+            /// <summary>连接成功 / 升级完成，绿色</summary>
+            Success,
+            /// <summary>连接失败 / 升级失败，红色</summary>
+            Error,
+        }
+
+        private string _scannerNotice = "未连接：请用扫码枪录入设备 MAC 地址";
+        private ScannerNoticeKind _scannerNoticeKind = ScannerNoticeKind.Info;
+
+        /// <summary>
+        /// 顶栏醒目提示文字（18 号粗体），连接成功/失败/断开、升级完成/失败都写在这里。
+        /// </summary>
+        public string ScannerNotice
+        {
+            get => _scannerNotice;
+            private set
             {
-                if (_scannerStatusText == value) return;
-                _scannerStatusText = value;
-                OnPropertyChanged(nameof(ScannerStatusText));
-                OnPropertyChanged(nameof(IsScannerStatusError));
+                if (_scannerNotice == value) return;
+                _scannerNotice = value;
+                OnPropertyChanged(nameof(ScannerNotice));
             }
         }
 
-        /// <summary>
-        /// 状态标签是否处于失败态（红底红字），让现场一眼看出没连上。
-        /// </summary>
-        public bool IsScannerStatusError => _scannerStatusText switch
-        {
-            "连接失败" => true,
-            "连接异常" => true,
-            "配置未加载" => true,
-            "MAC 无效" => true,
-            _ => false,
-        };
+        public bool IsScannerNoticeSuccess => _scannerNoticeKind == ScannerNoticeKind.Success;
+        public bool IsScannerNoticeError => _scannerNoticeKind == ScannerNoticeKind.Error;
+        public bool IsScannerNoticeBusy => _scannerNoticeKind == ScannerNoticeKind.Busy;
 
         /// <summary>
-        /// 顶栏状态标签的悬浮提示：显示当前链路与设备地址。
+        /// 更新醒目提示文字与配色。
         /// </summary>
-        public string ScannerStatusDetail =>
-            BluetoothViewAdapter?.SelectedSlaveDevInfo?.Address is { Length: > 0 } address
-                ? $"蓝牙链路 {ConnectionLabel} / {address}"
-                : $"蓝牙链路 {ConnectionLabel}";
+        public void ShowScannerNotice(string text, ScannerNoticeKind kind)
+        {
+            _scannerNoticeKind = kind;
+            OnPropertyChanged(nameof(IsScannerNoticeSuccess));
+            OnPropertyChanged(nameof(IsScannerNoticeError));
+            OnPropertyChanged(nameof(IsScannerNoticeBusy));
+            ScannerNotice = text;
+        }
+
+        /// <summary>
+        /// 升级完成清空 MAC 后，请求主窗口把输入框重新聚焦成可扫码状态。
+        /// </summary>
+        public event Action? ScannerInputRefocusRequested;
 
         /// <summary>
         /// 当前是否正确接到设备（蓝牙链路已建立）。
@@ -358,7 +375,7 @@ namespace Sumarte.MotorStudio.ViewModels
             var normalized = BluetoothViewModel.NormalizeMac(formattedMac);
             if (normalized == null)
             {
-                ScannerStatusText = "MAC 无效";
+                ShowScannerNotice("MAC 无效：请重新扫码录入 12 位十六进制地址", ScannerNoticeKind.Error);
                 return false;
             }
             formattedMac = normalized;
@@ -385,8 +402,7 @@ namespace Sumarte.MotorStudio.ViewModels
 
             try
             {
-                ScannerStatusText = "连接中…";
-                OnPropertyChanged(nameof(ScannerStatusDetail));
+                ShowScannerNotice($"正在连接 {formattedMac} …", ScannerNoticeKind.Busy);
 
                 // 默认设备就是蓝牙（顶部已不再提供设备类型下拉）
                 EnsureDefaultCarModel();
@@ -405,7 +421,7 @@ namespace Sumarte.MotorStudio.ViewModels
 
                 if (Project == null || Project.BluetoothAdapter == null)
                 {
-                    ScannerStatusText = "配置未加载";
+                    ShowScannerNotice("连接失败：车型配置未加载，请重启软件后重试", ScannerNoticeKind.Error);
                     Serilog.Log.Error($"扫码连接失败：车型配置未加载（{formattedMac}）");
                     return false;
                 }
@@ -427,15 +443,13 @@ namespace Sumarte.MotorStudio.ViewModels
                 // 按 MAC 生成/复用设备信息，StartAsync 内部用 BluetoothLEDevice.FromBluetoothAddressAsync 直连
                 var info = BluetoothViewAdapter!.ResolveDevice(formattedMac);
                 BluetoothViewAdapter.SelectedSlaveDevInfo = info;
-                OnPropertyChanged(nameof(ScannerStatusDetail));
 
                 var result = await ConnectAsync();
                 if (result != 0)
                 {
-                    ScannerStatusText = "连接失败";
+                    ShowScannerNotice($"连接失败（返回 {result}）：{formattedMac}，请重新扫码或检查设备", ScannerNoticeKind.Error);
                     IsDeviceEditable = true;
                     OnPropertyChanged(nameof(IsScannerConnected));
-                    OnPropertyChanged(nameof(ScannerStatusDetail));
                     Serilog.Log.Warning($"扫码连接失败：{formattedMac}，返回 {result}");
                     return false;
                 }
@@ -446,16 +460,15 @@ namespace Sumarte.MotorStudio.ViewModels
                 IsDeviceEditable = false;
                 SetEditMode(false);
 
-                ScannerStatusText = "已连接";
+                ShowScannerNotice($"已连接：{formattedMac}", ScannerNoticeKind.Success);
                 OnPropertyChanged(nameof(ConnectionLabel));
                 OnPropertyChanged(nameof(IsScannerConnected));
-                OnPropertyChanged(nameof(ScannerStatusDetail));
                 Serilog.Log.Information($"扫码连接成功：{formattedMac}");
                 return true;
             }
             catch (Exception ex)
             {
-                ScannerStatusText = "连接异常";
+                ShowScannerNotice($"连接异常：{ex.Message}", ScannerNoticeKind.Error);
                 Serilog.Log.Error(ex, $"扫码连接异常：{formattedMac}");
                 return false;
             }
@@ -1205,30 +1218,37 @@ namespace Sumarte.MotorStudio.ViewModels
             };
             Firmware = firmware;
             Offline = offline;
-            Firmware.AppUploadSuccess += async () =>
+            // 升级结束：成功 -> 断开链路 + 清空 MAC + 重新聚焦输入框；失败 -> 只做醒目提示，链路保留方便直接重试
+            Firmware.UpgradeFinished += async (success, message) =>
             {
-                await DisconnectAsync();
-                var _ = Task.Run(async () =>
+                if (!success)
                 {
+                    ShowScannerNotice($"升级失败：{message}", ScannerNoticeKind.Error);
+                    Serilog.Log.Warning($"固件升级失败：{message}");
+                    return;
+                }
 
-                    await Application.Current.Dispatcher.InvokeAsync(async () =>
-                    {
-                        App.isPause = false;
-                        BluetoothViewAdapter.Running = false;
-                        ConnectionLabel = "Open";
-                        IsConnectButtonEnabled = false;
-                        IsDeviceEditable = true;
-                        SetEditMode(false);
-                        if (Monitor != null)
-                        {
-                            await Monitor.StopNoReadAsync();
-                            Monitor._isPause = false;
-                        }
-                        OnPropertyChanged(nameof(ConnectAction));
-                    });
+                await DisconnectAsync();
 
-                });
+                App.isPause = false;
+                BluetoothViewAdapter.Running = false;
+                ConnectionLabel = "Open";
+                IsConnectButtonEnabled = false;
+                IsDeviceEditable = true;
+                SetEditMode(false);
+                if (Monitor != null)
+                {
+                    await Monitor.StopNoReadAsync();
+                    Monitor._isPause = false;
+                }
+                OnPropertyChanged(nameof(ConnectAction));
 
+                // 升级完成：断开链路 -> 清空链接地址 -> 输入框重新进入可扫码状态
+                ScannerMacText = string.Empty;
+                ShowScannerNotice($"{message.TrimEnd('！')}，已断开连接，请扫描下一台设备 MAC", ScannerNoticeKind.Success);
+                OnPropertyChanged(nameof(IsScannerConnected));
+                OnPropertyChanged(nameof(IsScannerInputEnabled));
+                ScannerInputRefocusRequested?.Invoke();
             };
 
             Tool = tool;
@@ -2121,6 +2141,7 @@ namespace Sumarte.MotorStudio.ViewModels
         public async Task<int> DisconnectAsync()
         {
             int result = -1;
+            bool wasConnected = IsScannerConnected;
 
             // 断开前先停掉周期自动上报，避免 ECU 继续推送、以及 0x2A/0x2C 落在已关闭的链路上
             await _autoReport.StopAsync();
@@ -2141,6 +2162,14 @@ namespace Sumarte.MotorStudio.ViewModels
                     break;
             }
             //await(UartAdapter.Model?.StopAsync() ?? Task.FromResult(-1))
+
+            if (wasConnected)
+            {
+                ShowScannerNotice("已断开连接：请重新扫码连接设备", ScannerNoticeKind.Info);
+                OnPropertyChanged(nameof(IsScannerConnected));
+                OnPropertyChanged(nameof(IsScannerInputEnabled));
+            }
+
             return result;
         }
 

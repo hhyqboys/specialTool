@@ -1,4 +1,4 @@
-﻿using ControlzEx.Standard;
+using ControlzEx.Standard;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Win32;
 using MotorStudio.Services;
@@ -231,7 +231,29 @@ namespace Sumarte.MotorStudio.ViewModels
             return ((_uartViewModel.Running || _bluetoothViewModel.Running) && _udsService.Running);
         });
 
-        public event Action? AppUploadSuccess;
+        /// <summary>
+        /// 升级结束事件：success 表示是否成功，message 为给现场看的中文结果文案。
+        /// 用来替代原来“成功/失败就弹一个 MessageBox”的做法，改由界面用醒目大字提示。
+        /// </summary>
+        public event Action<bool, string>? UpgradeFinished;
+
+        /// <summary>
+        /// 升级过程中第一个失败原因；非空即视为本次升级失败。
+        /// </summary>
+        private string? _upgradeError;
+
+        /// <summary>
+        /// 记录失败原因（只保留第一个，后续连带失败不覆盖）。
+        /// </summary>
+        private void Fail(string message)
+        {
+            if (_upgradeError == null)
+            {
+                _upgradeError = message;
+            }
+            Log.Warning($"固件升级失败：{message}");
+        }
+
 
         /// <summary>
         /// The method is used to start the protocol stack and listen on it.
@@ -241,6 +263,7 @@ namespace Sumarte.MotorStudio.ViewModels
         {
             int result = 0;
             DownloadProcess = 0;
+            _upgradeError = null;
             // Valid the default protocol stack
             while (_udsService != null)
             {
@@ -266,7 +289,7 @@ namespace Sumarte.MotorStudio.ViewModels
                 response = await _udsService.Request(request);
                 if (response == null || (result = service27.ParseResponse(response)) != 0)
                 {
-                    MessageBox.Show(Strings.FirmwareView_Msg_GetSeedFailed);
+                    Fail(Strings.FirmwareView_Msg_GetSeedFailed);
                     break;
                 }
 
@@ -290,7 +313,7 @@ namespace Sumarte.MotorStudio.ViewModels
 
                 if (response == null || (result = service27.ParseResponse(response)) != 0)
                 {
-                    MessageBox.Show(Strings.FirmwareView_Msg_SecurityUnlockFailed);
+                    Fail(Strings.FirmwareView_Msg_SecurityUnlockFailed);
                     break;
                 }
 
@@ -334,7 +357,7 @@ namespace Sumarte.MotorStudio.ViewModels
                     response = await _udsService.Request(request);
                     if (response == null || (result = service31.ParseResponse(response)) != 0)
                     {
-                        MessageBox.Show(Strings.FirmwareView_Msg_EraseFailed);
+                        Fail(Strings.FirmwareView_Msg_EraseFailed);
                         break;
                     }
 
@@ -342,7 +365,7 @@ namespace Sumarte.MotorStudio.ViewModels
 
                     if (ret != 0x01)
                     {
-                        MessageBox.Show(Strings.FirmwareView_Msg_EraseFailed);
+                        Fail(Strings.FirmwareView_Msg_EraseFailed);
                         break;
                     }
                     DownloadProcess += 4;
@@ -354,7 +377,7 @@ namespace Sumarte.MotorStudio.ViewModels
                     response = await _udsService.Request(request);
                     if (response == null || (result = service34.ParseResponse(response)) != 0)
                     {
-                        MessageBox.Show(Strings.FirmwareView_Msg_DownloadRequestFailed);
+                        Fail(Strings.FirmwareView_Msg_DownloadRequestFailed);
                         break;
                     }
 
@@ -387,7 +410,7 @@ namespace Sumarte.MotorStudio.ViewModels
                         response = await _udsService.Request(request);
                         if (response == null || (result = service36.ParseResponse(response)) != 0)
                         {
-                            MessageBox.Show(Strings.FirmwareView_Msg_DataTransmitFailed);
+                            Fail(Strings.FirmwareView_Msg_DataTransmitFailed);
                             break;
                         }
 
@@ -404,7 +427,7 @@ namespace Sumarte.MotorStudio.ViewModels
                     response = await _udsService.Request(request);
                     if (response == null || (result = service37.ParseResponse(response)) != 0)
                     {
-                        MessageBox.Show(Strings.FirmwareView_Msg_CancelDownloadFailed);
+                        Fail(Strings.FirmwareView_Msg_CancelDownloadFailed);
                         break;
                     }
                     if (_uartViewModel.Running) await Task.Delay(UartDelay);
@@ -424,13 +447,13 @@ namespace Sumarte.MotorStudio.ViewModels
                 response = await _udsService.Request(request);
                 if (response == null || (result = service31.ParseResponse(response)) != 0)
                 {
-                    MessageBox.Show(Strings.FirmwareView_Msg_CrcCheckFailed);
+                    Fail(Strings.FirmwareView_Msg_CrcCheckFailed);
                     break;
                 }
 
                 if (ret != 0x01)
                 {
-                    MessageBox.Show(Strings.FirmwareView_Msg_CheckFailed);
+                    Fail(Strings.FirmwareView_Msg_CheckFailed);
                     break;
                 }
                 if (_uartViewModel.Running) await Task.Delay(UartDelay);
@@ -440,9 +463,14 @@ namespace Sumarte.MotorStudio.ViewModels
                 service11.SuppressPositiveResponse = true;
                 await (_udsService.Request(service11.BuildRequest()));
 
-                MessageBox.Show(Strings.FirmwareView_Msg_UpdateFinished);
-                AppUploadSuccess?.Invoke();
+                UpgradeFinished?.Invoke(true, Strings.FirmwareView_Msg_UpdateFinished);
                 break;
+            }
+
+            if (_upgradeError != null)
+            {
+                UpgradeFinished?.Invoke(false, _upgradeError);
+                return result == 0 ? -1 : result;
             }
 
             return result;

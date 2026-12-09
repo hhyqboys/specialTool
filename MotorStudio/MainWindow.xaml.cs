@@ -33,9 +33,21 @@ public partial class MainWindow : Window
         if (DataContext is MotorStudioViewModel vm)
         {
             vm.EnsureDefaultCarModel();
+
+            // 升级成功时 ViewModel 会清空 MAC 并发起该请求，把焦点交回输入框，直接可以扫下一台
+            vm.ScannerInputRefocusRequested += OnScannerInputRefocusRequested;
         }
 
         ScannerMacBox.Focus();
+    }
+
+    private void OnScannerInputRefocusRequested()
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            ScannerMacBox.Focus();
+            ScannerMacBox.CaretIndex = ScannerMacBox.Text?.Length ?? 0;
+        }), DispatcherPriority.Input);
     }
 
     private void ScannerMac_TextChanged(object sender, TextChangedEventArgs e)

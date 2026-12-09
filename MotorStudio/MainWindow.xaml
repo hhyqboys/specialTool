@@ -63,33 +63,43 @@
             </Style.Triggers>
         </Style>
 
-        <!--  连接状态标签：未连接灰色，已连接绿色，失败红色  -->
-        <Style
-            x:Key="xScannerChip"
-            BasedOn="{StaticResource xChip}"
-            TargetType="{x:Type Border}">
+        <!--  醒目状态提示条：18 号粗体大字，成功绿 / 失败红 / 进行中橙 / 待机灰  -->
+        <Style x:Key="xNoticeBanner" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource Brush.SurfaceAlt}" />
+            <Setter Property="BorderBrush" Value="#FFD7DDE8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsScannerConnected}" Value="True">
+                <DataTrigger Binding="{Binding IsScannerNoticeSuccess}" Value="True">
                     <Setter Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
                     <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding IsScannerStatusError}" Value="True">
+                <DataTrigger Binding="{Binding IsScannerNoticeError}" Value="True">
                     <Setter Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
                     <Setter Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsScannerNoticeBusy}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Brush.WarningSoft}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Warning}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
 
-        <Style
-            x:Key="xScannerChipText"
-            BasedOn="{StaticResource xChipText}"
-            TargetType="{x:Type TextBlock}">
+        <Style x:Key="xNoticeText" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsScannerConnected}" Value="True">
+                <DataTrigger Binding="{Binding IsScannerNoticeSuccess}" Value="True">
                     <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding IsScannerStatusError}" Value="True">
+                <DataTrigger Binding="{Binding IsScannerNoticeError}" Value="True">
                     <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsScannerNoticeBusy}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.Warning}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -111,23 +121,18 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <StackPanel
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="设备" />
-                </StackPanel>
+                <TextBlock Style="{StaticResource xHeaderLabel}" Text="设备" />
 
                 <TextBox
                     x:Name="ScannerMacBox"
                     Grid.Column="1"
-                    Margin="0,0,10,0"
                     IsEnabled="{Binding IsScannerInputEnabled}"
                     KeyDown="ScannerMac_KeyDown"
                     Style="{StaticResource xScannerTextBox}"
@@ -136,22 +141,20 @@
                     ToolTip="扫码枪或手动录入 MAC 地址（不带冒号，如 A1B2C3D4E5F6），回车间或录满 12 位自动连接"
                     mah:TextBoxHelper.Watermark="扫码枪录入 MAC 地址（无需冒号），录满 12 位自动连接" />
 
+                <!--  醒目状态提示：连接成功 / 失败 / 断开、升级完成 / 失败都在这里用大字提示  -->
                 <Border
-                    Grid.Column="2"
-                    MinWidth="88"
-                    Style="{StaticResource xScannerChip}">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource xScannerChipText}"
-                        Text="{Binding ScannerStatusText}"
-                        ToolTip="{Binding ScannerStatusDetail}" />
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,10,0,0"
+                    Padding="14,10"
+                    Style="{StaticResource xNoticeBanner}">
+                    <TextBlock Style="{StaticResource xNoticeText}" Text="{Binding ScannerNotice}" />
                 </Border>
 
                 <!--  MAC 校验提示：非法字符 / 位数不足时显示  -->
                 <TextBlock
-                    Grid.Row="1"
+                    Grid.Row="2"
                     Grid.Column="1"
-                    Grid.ColumnSpan="2"
                     Margin="0,6,0,0"
                     FontSize="11.5"
                     Foreground="{DynamicResource Brush.Danger}"
