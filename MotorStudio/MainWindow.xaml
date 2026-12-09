@@ -6,32 +6,30 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:local="clr-namespace:Sumarte.MotorStudio"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:util="clr-namespace:Sumarte.MotorStudio.Utilities"
     xmlns:view="clr-namespace:Sumarte.MotorStudio.Views"
-    xmlns:vm="clr-namespace:Sumarte.MotorStudio.ViewModels"
-    Width="1280"
-    Height="768"
+    Title="配置软件"
+    Width="1024"
+    Height="620"
+    MinWidth="880"
+    MinHeight="520"
     Background="{DynamicResource Brush.Page}"
     FontFamily="Microsoft YaHei UI"
     FontSize="13"
     TextOptions.TextFormattingMode="Display"
+    WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
     <Window.Resources>
-        <converters:SingleToIntConverter x:Key="SingleToIntConverter" />
-        <converters:SelectedItemToVisibilityConverter x:Key="SelectedItemToVisibilityConverter" />
-        <converters:BoolToIconKindConverter x:Key="BoolToIconKindConverter" />
-        <converters:FaultColorConverter x:Key="FaultColorConverter" />
-        <converters:Fault2FontColorConverter x:Key="Fault2FontColorConverter" />
-        <converters:Fault2VisibilityConverter x:Key="Fault2VisibilityConverter" />
+
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
-        <converters:BoolFalseToVisibilityConverter x:Key="BoolFalseToVisibilityConverter" />
+
         <Style x:Key="xIcon" TargetType="{x:Type icon:PackIconBase}">
             <Setter Property="Foreground" Value="{StaticResource xForeground}" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Width" Value="16" />
             <Setter Property="Height" Value="16" />
-            <!--  新增：禁用状态 Trigger  -->
             <Style.Triggers>
                 <Trigger Property="IsEnabled" Value="False">
                     <Setter Property="Foreground" Value="#FF98A2B3" />
@@ -39,21 +37,60 @@
             </Style.Triggers>
         </Style>
 
-        <!--  顶栏文字统一为 13 号次级灰  -->
+        <!--  顶栏文字：13 号次级灰  -->
         <Style x:Key="xHeaderLabel" TargetType="{x:Type TextBlock}">
-            <Setter Property="Margin" Value="10,0,4,0" />
+            <Setter Property="Margin" Value="6,0,8,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
         </Style>
 
-        <!--  顶栏下拉框统一高度与字号  -->
-        <Style x:Key="xHeaderComboBox" TargetType="{x:Type ComboBox}">
-            <Setter Property="Margin" Value="0,0,10,0" />
-            <Setter Property="MinWidth" Value="110" />
-            <Setter Property="Height" Value="30" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="13" />
+        <!--  扫码输入框：加大字号与高度，方便扫码枪输入时看清；校验失败时红框  -->
+        <Style x:Key="xScannerTextBox" TargetType="{x:Type TextBox}">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="MaxLength" Value="32" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasScannerMacError}" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                    <Setter Property="BorderThickness" Value="1.5" />
+                    <Setter Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  连接状态标签：未连接灰色，已连接绿色，失败红色  -->
+        <Style
+            x:Key="xScannerChip"
+            BasedOn="{StaticResource xChip}"
+            TargetType="{x:Type Border}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsScannerConnected}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsScannerStatusError}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            x:Key="xScannerChipText"
+            BasedOn="{StaticResource xChipText}"
+            TargetType="{x:Type TextBlock}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsScannerConnected}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsScannerStatusError}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <TextBlock
@@ -64,568 +101,91 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <!--  左侧实时数据板块  -->
-            <ColumnDefinition Width="252" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
 
-        <!--  ===================== 顶部连接栏 =====================  -->
+        <!--  ===================== 顶部：扫码枪设备输入 =====================  -->
         <Border
             Grid.Row="0"
-            Grid.ColumnSpan="2"
             Margin="10,10,10,0"
-            Padding="10,8"
+            Padding="12,10"
             Style="{StaticResource xCard}">
-            <WrapPanel Orientation="Horizontal">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-                <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_Language}" />
-                <ComboBox
-                    MinWidth="90"
-                    Margin="0,0,10,0"
-                    DisplayMemberPath="NativeName"
-                    FontSize="13"
-                    ItemsSource="{Binding Languages}"
-                    SelectedIndex="{Binding SelectedLanguageIndex, Mode=TwoWay}"
-                    Style="{StaticResource xHeaderComboBox}" />
-
-                <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_CarModel}" />
-                <ComboBox
-                    MinWidth="120"
-                    ItemsSource="{Binding CarModels}"
-                    SelectedIndex="{Binding SelectedCarModelIndex, Mode=TwoWay}"
-                    Style="{StaticResource xHeaderComboBox}" />
-
-                <Button
-                    Margin="0,0,10,0"
-                    Padding="10,4"
+                <StackPanel
                     VerticalAlignment="Center"
-                    Command="{Binding ConnectAction}"
-                    IsEnabled="{Binding IsSelectedCarModel}"
-                    Style="{StaticResource xButton}"
-                    ToolTip="{Binding ConnectionLabel}">
-                    <StackPanel>
-                        <icon:PackIconPhosphorIcons
-                            Width="18"
-                            Height="18"
-                            Kind="PlugsLight"
-                            Visibility="{Binding IsConnectButtonEnabled, Converter={StaticResource BoolToVisibilityConverter}}" />
-                        <icon:PackIconPhosphorIcons
-                            Width="18"
-                            Height="18"
-                            Kind="PlugsConnectedLight"
-                            Visibility="{Binding IsConnectButtonEnabled, Converter={StaticResource BoolFalseToVisibilityConverter}}" />
-                    </StackPanel>
-                </Button>
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="设备" />
+                </StackPanel>
 
-                <!--#region  Adapter-->
-                <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_Device}" />
-                <ComboBox
-                    x:Name="DeviceComboBox"
+                <TextBox
+                    x:Name="ScannerMacBox"
+                    Grid.Column="1"
                     Margin="0,0,10,0"
-                    MinWidth="90"
-                    Style="{StaticResource xHeaderComboBox}"
-                    IsEnabled="{Binding IsSelectedCarModel}"
-                    ItemsSource="{Binding Items}"
-                    SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}" />
+                    IsEnabled="{Binding IsScannerInputEnabled}"
+                    KeyDown="ScannerMac_KeyDown"
+                    Style="{StaticResource xScannerTextBox}"
+                    Text="{Binding ScannerMacText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    TextChanged="ScannerMac_TextChanged"
+                    ToolTip="扫码枪或手动录入 MAC 地址（不带冒号，如 A1B2C3D4E5F6），回车间或录满 12 位自动连接"
+                    mah:TextBoxHelper.Watermark="扫码枪录入 MAC 地址（无需冒号），录满 12 位自动连接" />
 
-                <!--  UartAdapter  -->
-                <StackPanel
-                    DataContext="{Binding UartAdapter}"
-                    IsEnabled="{Binding IsDeviceEditable}"
-                    Orientation="Horizontal"
-                    Visibility="{Binding Path=SelectedIndex, ElementName=DeviceComboBox, Converter={StaticResource SelectedItemToVisibilityConverter}, ConverterParameter=0}">
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_SerialPort}" />
-                    <ComboBox
-                        MinWidth="120"
-                        ItemsSource="{Binding DevInfos}"
-                        SelectedItem="{Binding SelectedDevInfo}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_BaudRate}" />
-                    <ComboBox
-                        MinWidth="90"
-                        ItemsSource="{Binding Baudrates}"
-                        SelectedItem="{Binding Baudrate}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <Button
-                        Padding="6,2"
-                        VerticalAlignment="Center"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Command="{Binding ScanAction}"
-                        ToolTip="Scan">
-                        <icon:PackIconOcticons Width="18" Height="18" Kind="Codescan" Style="{StaticResource xIcon}" />
-                    </Button>
-                </StackPanel>
+                <Border
+                    Grid.Column="2"
+                    MinWidth="88"
+                    Style="{StaticResource xScannerChip}">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource xScannerChipText}"
+                        Text="{Binding ScannerStatusText}"
+                        ToolTip="{Binding ScannerStatusDetail}" />
+                </Border>
 
-                <!--  XaAdapter  -->
-                <StackPanel
-                    DataContext="{Binding XaAdapter}"
-                    IsEnabled="{Binding IsDeviceEditable}"
-                    Orientation="Horizontal"
-                    Visibility="{Binding Path=SelectedIndex, ElementName=DeviceComboBox, Converter={StaticResource SelectedItemToVisibilityConverter}, ConverterParameter=1}">
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_CANMode}" />
-                    <ComboBox
-                        MinWidth="120"
-                        ItemsSource="{Binding DataContext.SelectMode, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
-                        SelectedIndex="{Binding DataContext.SelectModeIndex, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=TwoWay}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_BaudRate}" />
-                    <ComboBox
-                        MinWidth="120"
-                        ItemsSource="{Binding BaudRates}"
-                        SelectedItem="{Binding BaudRate}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_HighSpeedBaudRate}" />
-                    <ComboBox
-                        MinWidth="90"
-                        ItemsSource="{Binding HighSpeedBaudRates}"
-                        SelectedItem="{Binding HighSpeedBaudRate}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                </StackPanel>
-
-                <!--  ZlgAdapter  -->
-                <StackPanel
-                    DataContext="{Binding ZlgAdapter}"
-                    IsEnabled="{Binding IsDeviceEditable}"
-                    Orientation="Horizontal"
-                    Visibility="{Binding Path=SelectedIndex, ElementName=DeviceComboBox, Converter={StaticResource SelectedItemToVisibilityConverter}, ConverterParameter=2}">
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_CANMode}" />
-                    <ComboBox
-                        MinWidth="120"
-                        ItemsSource="{Binding DataContext.SelectMode, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
-                        SelectedIndex="{Binding DataContext.SelectModeIndex, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=TwoWay}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_BaudRate}" />
-                    <ComboBox
-                        MinWidth="120"
-                        ItemsSource="{Binding BaudRates}"
-                        SelectedItem="{Binding BaudRate}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_HighSpeedBaudRate}" />
-                    <ComboBox
-                        MinWidth="90"
-                        ItemsSource="{Binding HighSpeedBaudRates}"
-                        SelectedItem="{Binding HighSpeedBaudRate}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                </StackPanel>
-
-                <!--  BluetoothAdapter  -->
-                <StackPanel
-                    DataContext="{Binding BluetoothViewAdapter}"
-                    IsEnabled="{Binding IsDeviceEditable}"
-                    Orientation="Horizontal"
-                    Visibility="{Binding Path=SelectedIndex, ElementName=DeviceComboBox, Converter={StaticResource SelectedItemToVisibilityConverter}, ConverterParameter=3}">
-                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="{util:Lang Key=MainWindow_Tip_ElectronicControlDevice}" />
-                    <ComboBox
-                        MinWidth="150"
-                        ItemsSource="{Binding SlaveDevices}"
-                        SelectedItem="{Binding SelectedSlaveDevInfo}"
-                        Style="{StaticResource xHeaderComboBox}" />
-                    <!--<Button
-                        Padding="6,2"
-                        VerticalAlignment="Center"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Command="{Binding ScanAction}"
-                        ToolTip="Scan">
-                        <icon:PackIconOcticons Width="18" Height="18" Kind="Codescan" Style="{StaticResource xIcon}" />
-                    </Button>-->
-                </StackPanel>
-                <!--#endregion-->
-            </WrapPanel>
+                <!--  MAC 校验提示：非法字符 / 位数不足时显示  -->
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,6,0,0"
+                    FontSize="11.5"
+                    Foreground="{DynamicResource Brush.Danger}"
+                    Text="{Binding ScannerMacError}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding HasScannerMacError, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </Grid>
         </Border>
 
-        <!--  ===================== 左侧实时数据板块 =====================  -->
-        <!--  数据全部来自蓝牙周期上报（0x2C 0xF2E3 + 0x2A），无需手动读取  -->
+        <!--  ===================== 主区：固件升级 =====================  -->
         <Border
             Grid.Row="1"
-            Grid.Column="0"
-            Margin="10,10,6,10"
-            Padding="14,12"
+            Margin="10,10,10,10"
+            Padding="12,10,12,12"
             Style="{StaticResource xCard}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  标题 + 状态  -->
-                <Grid Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal">
-                        <icon:PackIconPhosphorIcons
-                            Width="18"
-                            Height="18"
-                            Margin="0,0,6,0"
-                            Kind="GaugeLight"
-                            Style="{StaticResource xIcon}" />
-                        <TextBlock Style="{StaticResource xCardTitle}" Text="{util:Lang Key=Realtime_Title}" />
-                    </StackPanel>
-                    <Border Grid.Column="1" Style="{StaticResource xChip}" ToolTip="{util:Lang Key=Realtime_Hint}">
-                        <TextBlock Style="{StaticResource xChipText}" Text="{Binding Realtime.StatusText}" />
-                    </Border>
-                </Grid>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource xCardTitle}" Text="固件升级" />
+                </StackPanel>
 
                 <Border Grid.Row="1" Style="{StaticResource xDivider}" />
 
-                <!--  四个实时量  -->
-                <StackPanel Grid.Row="2" Margin="0,2,0,0">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource xTextLabel}" Text="{util:Lang Key=Realtime_MotorSpeed}" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Style="{StaticResource xValueText}"
-                            Text="{Binding Realtime.MotorSpeedText}" />
-                        <TextBlock
-                            Grid.Column="2"
-                            Style="{StaticResource xUnitText}"
-                            Text="RPM" />
-                    </Grid>
-
-                    <Grid Margin="0,10,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource xTextLabel}" Text="{util:Lang Key=Realtime_BusCurrent}" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Style="{StaticResource xValueText}"
-                            Text="{Binding Realtime.BusCurrentText}" />
-                        <TextBlock
-                            Grid.Column="2"
-                            Style="{StaticResource xUnitText}"
-                            Text="A" />
-                    </Grid>
-
-                    <Grid Margin="0,10,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource xTextLabel}" Text="{util:Lang Key=Realtime_MotorTemp}" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Style="{StaticResource xValueText}"
-                            Text="{Binding Realtime.MotorTempText}" />
-                        <TextBlock
-                            Grid.Column="2"
-                            Style="{StaticResource xUnitText}"
-                            Text="°C" />
-                    </Grid>
-
-                    <Grid Margin="0,10,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource xTextLabel}" Text="{util:Lang Key=Realtime_McuTemp}" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Style="{StaticResource xValueText}"
-                            Text="{Binding Realtime.McuTempText}" />
-                        <TextBlock
-                            Grid.Column="2"
-                            Style="{StaticResource xUnitText}"
-                            Text="°C" />
-                    </Grid>
-                </StackPanel>
-
-                <!--  底部：帧计数 + 失败原因  -->
-                <StackPanel Grid.Row="3" Margin="0,10,0,0">
-                    <Border Style="{StaticResource xDivider}" />
-                    <TextBlock Style="{StaticResource xHintText}" Text="{Binding Realtime.FrameText}" />
-                    <TextBlock
-                        Margin="0,4,0,0"
-                        FontSize="11.5"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource Brush.Danger}"
-                        Text="{Binding Realtime.DetailText}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding Realtime.HasError, Converter={StaticResource BoolToVisibilityConverter}}" />
-                    <!--<TextBlock
-                        Margin="0,4,0,0"
-                        Style="{StaticResource xHintText}"
-                        Text="{util:Lang Key=Realtime_Hint}" />-->
-                </StackPanel>
+                <view:FirmwareView Grid.Row="2" DataContext="{Binding Firmware}" />
             </Grid>
-        </Border>
-
-        <!--  ===================== 主功能区 =====================  -->
-        <Border
-            Grid.Row="1"
-            Grid.Column="1"
-            Margin="0,10,10,10"
-            Padding="12,8,12,12"
-            Style="{StaticResource xCard}">
-            <TabControl
-                IsEnabled="{Binding IsSelectedCarModel}"
-                SelectedIndex="{Binding SelectedTabIndex}"
-                Style="{StaticResource xTabControl}">
-                <TabItem
-                    Header="{util:Lang Key=MainWindow_Tab_Configuration}"
-                    Style="{StaticResource xTabItemUnderline}"
-                    Visibility="{Binding IsConfiguration, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <view:PidView DataContext="{Binding Pid}" />
-                </TabItem>
-                <TabItem
-                    Header="{util:Lang Key=MainWindow_Tab_Firmware}"
-                    Style="{StaticResource xTabItemUnderline}"
-                    Visibility="{Binding IsFirmware, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <view:FirmwareView DataContext="{Binding Firmware}" />
-                </TabItem>
-                <TabItem
-                    Header="{util:Lang Key=MainWindow_Tab_Offline}"
-                    Style="{StaticResource xTabItemUnderline}"
-                    Visibility="{Binding IsOffline, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <view:OfflineView DataContext="{Binding Offline}" />
-                </TabItem>
-            </TabControl>
-        </Border>
-
-        <!--  ===================== 底部故障码栏 =====================  -->
-        <Border
-            Grid.Row="2"
-            Grid.Column="0"
-            Grid.ColumnSpan="2"
-            Margin="10,0,10,10"
-            Padding="10,6"
-            Style="{StaticResource xCard}">
-            <ScrollViewer
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                HorizontalScrollBarVisibility="Auto"
-                IsEnabled="{Binding IsSelectedCarModel}"
-                VerticalScrollBarVisibility="Disabled">
-                <WrapPanel Orientation="Horizontal">
-
-                    <Button
-                        Margin="0,0,8,0"
-                        Padding="6,2"
-                        VerticalAlignment="Center"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Command="{Binding AckFaultCommand}"
-                        ToolTip="{util:Lang Key=MainWindow_Tip_AckFault}">
-                        <icon:PackIconPhosphorIcons Width="16" Height="16" Kind="BroomLight" Style="{StaticResource xIcon}" />
-                    </Button>
-
-                    <Border
-                        Margin="0,2,8,2"
-                        Style="{StaticResource xChip}"
-                        ToolTip="{util:Lang Key=MainWindow_Tip_AckFault}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource FaultColorConverter}}"
-                            Text="{Binding MFault.Value, Converter={StaticResource SingleToIntConverter}, StringFormat={util:Lang Key=Fault_HistoryFormat}}" />
-                    </Border>
-
-                    <Border Margin="0,2,8,2" Style="{StaticResource xChip}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MCurrentFault.Value, Converter={StaticResource FaultColorConverter}}"
-                            Text="{Binding MCurrentFault.Value, Converter={StaticResource SingleToIntConverter}, StringFormat={util:Lang Key=Fault_CurrentFormat}}" />
-                    </Border>
-
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=1}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=1}"
-                            Text="{util:Lang Key=Fault_Duration}"
-                            ToolTip="{util:Lang Key=Fault_Duration}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=2}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=2}"
-                            Text="{util:Lang Key=Fault_OverVolt}"
-                            ToolTip="{util:Lang Key=Fault_OverVolt}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=4}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=4}"
-                            Text="{util:Lang Key=Fault_UnderVolt}"
-                            ToolTip="{util:Lang Key=Fault_UnderVolt}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=8}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=8}"
-                            Text="{util:Lang Key=Fault_OverCurrent}"
-                            ToolTip="{util:Lang Key=Fault_OverCurrent}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=16}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=16}"
-                            Text="{util:Lang Key=Fault_OpenPhase}"
-                            ToolTip="{util:Lang Key=Fault_OpenPhase}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=32}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=32}"
-                            Text="{util:Lang Key=Fault_DriverProtection}"
-                            ToolTip="{util:Lang Key=Fault_DriverProtection}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=64}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=64}"
-                            Text="{util:Lang Key=Fault_McuOverTemp}"
-                            ToolTip="{util:Lang Key=Fault_McuOverTemp}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=128}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=128}"
-                            Text="{util:Lang Key=Fault_MotorOverTemp}"
-                            ToolTip="{util:Lang Key=Fault_MotorOverTemp}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=256}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=256}"
-                            Text="{util:Lang Key=Fault_Encoder}"
-                            ToolTip="{util:Lang Key=Fault_Encoder}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=512}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=512}"
-                            Text="{util:Lang Key=Fault_McuTempSensor}"
-                            ToolTip="{util:Lang Key=Fault_McuTempSensor}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=1024}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=1024}"
-                            Text="{util:Lang Key=Fault_MotorTempSensor}"
-                            ToolTip="{util:Lang Key=Fault_MotorTempSensor}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=2048}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=2048}"
-                            Text="{util:Lang Key=Fault_MosfetHsShort}"
-                            ToolTip="{util:Lang Key=Fault_MosfetHsShort}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=4096}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=4096}"
-                            Text="{util:Lang Key=Fault_MosfetLsShort}"
-                            ToolTip="{util:Lang Key=Fault_MosfetLsShort}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=8192}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=8192}"
-                            Text="{util:Lang Key=Fault_LockedRotor}"
-                            ToolTip="{util:Lang Key=Fault_LockedRotor}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=16384}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=16384}"
-                            Text="{util:Lang Key=Fault_MosfetHs}"
-                            ToolTip="{util:Lang Key=Fault_MosfetHs}" />
-                    </Border>
-                    <Border
-                        Margin="0,2,6,2"
-                        Style="{StaticResource xChip}"
-                        Visibility="{Binding MFault.Value, Converter={StaticResource Fault2VisibilityConverter}, ConverterParameter=32768}">
-                        <TextBlock
-                            FontSize="12"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding MFault.Value, Converter={StaticResource Fault2FontColorConverter}, ConverterParameter=32768}"
-                            Text="{util:Lang Key=Fault_MosfetLs}"
-                            ToolTip="{util:Lang Key=Fault_MosfetLs}" />
-                    </Border>
-
-                </WrapPanel>
-            </ScrollViewer>
         </Border>
     </Grid>
 </Window>

@@ -3,6 +3,7 @@ using Sumarte.Adapters.Models;
 using Sumarte.MotorStudio.Mvvm;
 using Sumarte.Mvvm.Commands;
 using System.Collections.ObjectModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using Windows.Devices.Bluetooth;
@@ -39,6 +40,72 @@ namespace Sumarte.Adapters.ViewModels
                 _bluetoothAddresses = value;
                 OnPropertyChanged(nameof(BluetoothAddresses));
             }
+        }
+
+        // ===== 扫码枪 / MAC 直连 =====
+
+        /// <summary>
+        /// 把扫码枪读到的 MAC 归一化成 AA:BB:CC:DD:EE:FF。
+        /// 支持 12 位纯十六进制（扫码枪常规输出，不带冒号），也容忍带冒号、短横线或空格的写法。
+        /// 位数不足或含非十六进制字符时返回 null。
+        /// </summary>
+        public static string? NormalizeMac(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return null;
+
+            var hex = new StringBuilder(12);
+            foreach (char c in text)
+            {
+                if (Uri.IsHexDigit(c))
+                {
+                    hex.Append(char.ToUpperInvariant(c));
+                }
+                else if (c == ':' || c == '-' || c == ' ' || c == '.' || char.IsWhiteSpace(c))
+                {
+                    continue;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            if (hex.Length != 12) return null;
+
+            return string.Join(":", Enumerable.Range(0, 6).Select(i => hex.ToString(i * 2, 2)));
+        }
+
+        /// <summary>
+        /// 由归一化的 MAC 计算 BLE 原始地址（ulong）。
+        /// </summary>
+        public static ulong ParseMac(string formattedMac)
+        {
+            return Convert.ToUInt64(formattedMac.Replace(":", string.Empty), 16);
+        }
+
+        /// <summary>
+        /// 按 MAC 找到已扫描到的设备信息；没扫到就按地址新建一条，
+        /// 供 SumartBluetoothAdapter.StartAsync 里的 FromBluetoothAddressAsync 直连使用。
+        /// </summary>
+        public BluetoothInfo ResolveDevice(string formattedMac)
+        {
+            ulong address = ParseMac(formattedMac);
+
+            var existing = _slaveDevices.FirstOrDefault(d => d.BluetoothAddress == address);
+            if (existing != null)
+            {
+                return existing;
+            }
+
+            var info = new BluetoothInfo
+            {
+                Name = "扫码设备",
+                Address = formattedMac,
+                BluetoothAddress = address,
+            };
+
+            Log.Information($"扫码直连设备：{info}");
+            return info;
         }
 
         /// <summary>

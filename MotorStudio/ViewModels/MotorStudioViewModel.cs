@@ -185,20 +185,288 @@ namespace Sumarte.MotorStudio.ViewModels
                     OnPropertyChanged(nameof(SelectedIndex));
                     OnPropertyChanged(nameof(ConnectAction));
 
-                    // 选中蓝牙适配器（3）后自动持续扫描周边设备；
-                    // 切回其它适配器时立即停止扫描，避免后台一直扫。
-                    if (value == 3)
-                    {
-                        BluetoothViewAdapter?.StartAutoScan();
-                    }
-                    else
-                    {
-                        BluetoothViewAdapter?.StopAutoScan();
-                    }
+                    // 设备类型不再由用户选择（固定走蓝牙扫码直连），
+                    // 也不再启动周边设备扫描：连接只按扫码得到的 MAC 直接发起。
                 }
                 IsDeviceEditable = IsDeviceEditable;
             }
         }
+        #endregion
+
+        #region 扫码枪设备输入（MAC 直连）
+
+        /// <summary>
+        /// 扫码枪输入框内容。允许 12 位纯十六进制（扫码枪常规输出，不带冒号），
+        /// 也容忍带冒号/短横线的写法，统一在连接前归一化。
+        /// </summary>
+        private string _scannerMacText = string.Empty;
+        public string ScannerMacText
+        {
+            get => _scannerMacText;
+            set
+            {
+                if (_scannerMacText == value) return;
+                _scannerMacText = value ?? string.Empty;
+                UpdateScannerMacValidation();
+                OnPropertyChanged(nameof(ScannerMacText));
+            }
+        }
+
+        /// <summary>
+        /// MAC 校验不通过时的提示文案（为空表示输入合法或还没输入）。
+        /// </summary>
+        private string _scannerMacError = string.Empty;
+        public string ScannerMacError
+        {
+            get => _scannerMacError;
+            private set
+            {
+                if (_scannerMacError == value) return;
+                _scannerMacError = value;
+                OnPropertyChanged(nameof(ScannerMacError));
+                OnPropertyChanged(nameof(HasScannerMacError));
+            }
+        }
+
+        /// <summary>
+        /// 输入框是否处于校验失败状态（红框 + 红字提示）。
+        /// </summary>
+        public bool HasScannerMacError => !string.IsNullOrEmpty(_scannerMacError);
+
+        /// <summary>
+        /// 输入是否为可直接连接的合法 MAC（12 位十六进制）。
+        /// </summary>
+        public bool IsScannerMacValid => BluetoothViewModel.NormalizeMac(_scannerMacText) != null;
+
+        /// <summary>
+        /// 实时校验 MAC 输入：字符集必须是 0-9 / A-F（允许冒号、短横线、空格作为分隔），
+        /// 并且有效十六进制位必须正好 12 位。
+        /// </summary>
+        private void UpdateScannerMacValidation()
+        {
+            string error = string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(_scannerMacText))
+            {
+                int hexCount = 0;
+                foreach (char c in _scannerMacText)
+                {
+                    if (Uri.IsHexDigit(c))
+                    {
+                        hexCount++;
+                    }
+                    else if (c != ':' && c != '-' && c != ' ' && c != '.' && !char.IsWhiteSpace(c))
+                    {
+                        error = "MAC 只能包含 0-9、A-F（允许冒号或短横线分隔）";
+                        break;
+                    }
+                }
+
+                if (error.Length == 0)
+                {
+                    if (hexCount < 12)
+                    {
+                        error = $"MAC 需 12 位十六进制，当前 {hexCount} 位";
+                    }
+                    else if (hexCount > 12)
+                    {
+                        error = $"MAC 超出 12 位（当前 {hexCount} 位），请删除多余字符";
+                    }
+                }
+            }
+
+            ScannerMacError = error;
+            OnPropertyChanged(nameof(IsScannerMacValid));
+        }
+
+        /// <summary>
+        /// 顶栏连接状态文案。
+        /// </summary>
+        private string _scannerStatusText = "未连接";
+        public string ScannerStatusText
+        {
+            get => _scannerStatusText;
+            set
+            {
+                if (_scannerStatusText == value) return;
+                _scannerStatusText = value;
+                OnPropertyChanged(nameof(ScannerStatusText));
+                OnPropertyChanged(nameof(IsScannerStatusError));
+            }
+        }
+
+        /// <summary>
+        /// 状态标签是否处于失败态（红底红字），让现场一眼看出没连上。
+        /// </summary>
+        public bool IsScannerStatusError => _scannerStatusText switch
+        {
+            "连接失败" => true,
+            "连接异常" => true,
+            "配置未加载" => true,
+            "MAC 无效" => true,
+            _ => false,
+        };
+
+        /// <summary>
+        /// 顶栏状态标签的悬浮提示：显示当前链路与设备地址。
+        /// </summary>
+        public string ScannerStatusDetail =>
+            BluetoothViewAdapter?.SelectedSlaveDevInfo?.Address is { Length: > 0 } address
+                ? $"蓝牙链路 {ConnectionLabel} / {address}"
+                : $"蓝牙链路 {ConnectionLabel}";
+
+        /// <summary>
+        /// 当前是否正确接到设备（蓝牙链路已建立）。
+        /// </summary>
+        public bool IsScannerConnected => BluetoothViewAdapter?.Model?.Running ?? false;
+
+        /// <summary>
+        /// 连接建立过程中或已连接时不接受新的扫码输入，避免重复连接。
+        /// </summary>
+        public bool IsScannerInputEnabled => !IsScannerConnected && !_scannerBusy;
+
+        private bool _scannerBusy;
+
+        /// <summary>
+        /// 同一 MAC 的重复触发保护：输入框光标/绑定刷新可能让 TextChanged 反复触发，
+        /// 1 秒内针对同一地址只真正连一次。
+        /// </summary>
+        private string? _lastScannerMac;
+        private long _lastScannerMacTicks;
+        private const int ScannerDuplicateGuardMs = 1000;
+
+        /// <summary>
+        /// 顶部不再提供车型下拉后，默认加载第一个可用车型配置，
+        /// 让固件升级模块拿到可用的协议栈 / 数据链路配置。
+        /// </summary>
+        public void EnsureDefaultCarModel()
+        {
+            if (IsSelectedCarModel) return;
+            if (CarModels == null || CarModels.Count == 0) return;
+
+            SelectedCarModelIndex = 0;
+        }
+
+        /// <summary>
+        /// 扫码枪连接：按 MAC 地址直接建立蓝牙链路，不依赖下拉框里的扫描列表。
+        /// </summary>
+        /// <param name="formattedMac">已归一化的 MAC（AA:BB:CC:DD:EE:FF）</param>
+        /// <returns>true 表示链路已建立</returns>
+        public async Task<bool> ConnectByScannerMacAsync(string formattedMac)
+        {
+            // 双保险：入口处再校验一次，非法 MAC 直接拒绝，不会发起连接
+            var normalized = BluetoothViewModel.NormalizeMac(formattedMac);
+            if (normalized == null)
+            {
+                ScannerStatusText = "MAC 无效";
+                return false;
+            }
+            formattedMac = normalized;
+
+            if (_scannerBusy)
+            {
+                return false;
+            }
+
+            // 同一地址 1 秒内只连一次，避免输入框 TextChanged 抖动导致的重复连接
+            long now = Environment.TickCount64;
+            if (_lastScannerMac != null &&
+                string.Equals(_lastScannerMac, formattedMac, StringComparison.OrdinalIgnoreCase) &&
+                now - _lastScannerMacTicks < ScannerDuplicateGuardMs)
+            {
+                return false;
+            }
+
+            _lastScannerMac = formattedMac;
+            _lastScannerMacTicks = now;
+
+            _scannerBusy = true;
+            OnPropertyChanged(nameof(IsScannerInputEnabled));
+
+            try
+            {
+                ScannerStatusText = "连接中…";
+                OnPropertyChanged(nameof(ScannerStatusDetail));
+
+                // 默认设备就是蓝牙（顶部已不再提供设备类型下拉）
+                EnsureDefaultCarModel();
+                if (SelectedIndex != 3)
+                {
+                    SelectedIndex = 3;
+                }
+
+                // 等待车型配置加载完成（异步加载 XML，通常在 1s 内完成）
+                int waited = 0;
+                while ((Project == null || Project.BluetoothAdapter == null) && waited < 5000)
+                {
+                    await Task.Delay(200);
+                    waited += 200;
+                }
+
+                if (Project == null || Project.BluetoothAdapter == null)
+                {
+                    ScannerStatusText = "配置未加载";
+                    Serilog.Log.Error($"扫码连接失败：车型配置未加载（{formattedMac}）");
+                    return false;
+                }
+
+                // 已有连接时先断开旧设备，再连新设备
+                if (BluetoothViewAdapter?.Model?.Running ?? false)
+                {
+                    await Monitor.StopAsync();
+                    await DisconnectAsync();
+
+                    BluetoothViewAdapter!.Running = false;
+                    ConnectionLabel = "Open";
+                    IsConnectButtonEnabled = false;
+                    IsDeviceEditable = true;
+                    OnPropertyChanged(nameof(ConnectionLabel));
+                    OnPropertyChanged(nameof(IsScannerConnected));
+                }
+
+                // 按 MAC 生成/复用设备信息，StartAsync 内部用 BluetoothLEDevice.FromBluetoothAddressAsync 直连
+                var info = BluetoothViewAdapter!.ResolveDevice(formattedMac);
+                BluetoothViewAdapter.SelectedSlaveDevInfo = info;
+                OnPropertyChanged(nameof(ScannerStatusDetail));
+
+                var result = await ConnectAsync();
+                if (result != 0)
+                {
+                    ScannerStatusText = "连接失败";
+                    IsDeviceEditable = true;
+                    OnPropertyChanged(nameof(IsScannerConnected));
+                    OnPropertyChanged(nameof(ScannerStatusDetail));
+                    Serilog.Log.Warning($"扫码连接失败：{formattedMac}，返回 {result}");
+                    return false;
+                }
+
+                BluetoothViewAdapter.Running = true;
+                ConnectionLabel = "Close";
+                IsConnectButtonEnabled = true;
+                IsDeviceEditable = false;
+                SetEditMode(false);
+
+                ScannerStatusText = "已连接";
+                OnPropertyChanged(nameof(ConnectionLabel));
+                OnPropertyChanged(nameof(IsScannerConnected));
+                OnPropertyChanged(nameof(ScannerStatusDetail));
+                Serilog.Log.Information($"扫码连接成功：{formattedMac}");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ScannerStatusText = "连接异常";
+                Serilog.Log.Error(ex, $"扫码连接异常：{formattedMac}");
+                return false;
+            }
+            finally
+            {
+                _scannerBusy = false;
+                OnPropertyChanged(nameof(IsScannerInputEnabled));
+                OnPropertyChanged(nameof(IsScannerConnected));
+            }
+        }
+
         #endregion
 
         /// <summary>
@@ -1766,15 +2034,8 @@ namespace Sumarte.MotorStudio.ViewModels
             BluetoothViewAdapter.Model = Project.BluetoothAdapter;
             UartAdapter.ScanAction.Execute(null);
 
-            // 只有当前停在蓝牙适配器上才自动扫描；其它适配器下不启动蓝牙扫描
-            if (SelectedIndex == 3)
-            {
-                BluetoothViewAdapter.StartAutoScan();
-            }
-            else
-            {
-                BluetoothViewAdapter.StopAutoScan();
-            }
+            // 扫码直连模式下不做周边设备扫描，连接只按录入的 MAC 发起
+            BluetoothViewAdapter.StopAutoScan();
             //BluetoothAdapter.ScanAction.Execute(null);
             OnPropertyChanged(nameof(UartAdapter));
             OnPropertyChanged(nameof(ZlgAdapter));
