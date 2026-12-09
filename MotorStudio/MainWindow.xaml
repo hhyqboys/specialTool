@@ -10,11 +10,12 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:util="clr-namespace:Sumarte.MotorStudio.Utilities"
     xmlns:view="clr-namespace:Sumarte.MotorStudio.Views"
-    Title="配置软件"
+    Title="升级工具"
     Width="1024"
     Height="620"
     MinWidth="880"
     MinHeight="520"
+    Icon="/Resources/UpgradeTool.ico"
     Background="{DynamicResource Brush.Page}"
     FontFamily="Microsoft YaHei UI"
     FontSize="13"
@@ -92,11 +93,6 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-
-        <TextBlock
-            x:Key="Helper_WindowTitle"
-            Text="{util:Lang Key=MainWindow_WindowTitle}"
-            Visibility="Collapsed" />
     </Window.Resources>
 
     <Grid>

@@ -22,12 +22,6 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        var helper = Resources["Helper_WindowTitle"] as TextBlock;
-        if (helper != null)
-        {
-            this.Title = helper.Text;
-        }
-
         _scanDebounce.Tick += ScanDebounce_Tick;
         Loaded += MainWindow_Loaded;
     }

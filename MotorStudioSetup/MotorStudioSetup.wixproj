@@ -6,11 +6,11 @@
     <DefineConstants>Version=1.1.2.0</DefineConstants>
   </PropertyGroup>
   <PropertyGroup>
-    <OutputName>specialTool</OutputName>
+    <OutputName>升级工具</OutputName>
     <OutputType>Package</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="Resources\MotorStudio.ico" />
+    <None Include="Resources\UpgradeTool.ico" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="WixToolset.Netfx.wixext" Version="5.0.2" />

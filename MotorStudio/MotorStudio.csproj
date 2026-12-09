@@ -7,7 +7,11 @@
 		<UseWPF>true</UseWPF>
 		<TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
 		<RootNamespace>Sumarte.MotorStudio</RootNamespace>
-		<ApplicationIcon>Resources\MotorStudio.ico</ApplicationIcon>
+		<ApplicationIcon>Resources\UpgradeTool.ico</ApplicationIcon>
+		<AssemblyTitle>升级工具</AssemblyTitle>
+		<Product>升级工具</Product>
+		<FileDescription>升级工具</FileDescription>
+		<Description>升级工具（扫码枪直连固件升级）</Description>
 		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
 	</PropertyGroup>
 
@@ -16,7 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Content Include="Resources\MotorStudio.ico" />
+		<Resource Include="Resources\UpgradeTool.ico" />
 	</ItemGroup>
 
 	<ItemGroup>
