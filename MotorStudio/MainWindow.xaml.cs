@@ -18,11 +18,23 @@ public partial class MainWindow : Window
     /// </summary>
     private readonly DispatcherTimer _scanDebounce = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
+    /// <summary>
+    /// 连接失败后的自动重连：固定 2 秒一次，每次都用输入框里当前这个已校验的 MAC。
+    /// 输入被改成不合法 / 清空 / 连接成功 / 升级完成时立即停止。
+    /// </summary>
+    private readonly DispatcherTimer _retryTimer = new() { Interval = TimeSpan.FromSeconds(2) };
+
+    /// <summary>
+    /// 本次失败已经重试了几次，仅用于提示文案。
+    /// </summary>
+    private int _retryAttempt;
+
     public MainWindow()
     {
         InitializeComponent();
 
         _scanDebounce.Tick += ScanDebounce_Tick;
+        _retryTimer.Tick += RetryTimer_Tick;
         Loaded += MainWindow_Loaded;
     }
 
@@ -52,6 +64,8 @@ public partial class MainWindow : Window
 
     private void ScannerMac_TextChanged(object sender, TextChangedEventArgs e)
     {
+        // 输入一变，之前那次失败的重连循环就作废，重新按新内容去抖
+        StopRetry();
         _scanDebounce.Stop();
         _scanDebounce.Start();
     }
@@ -74,20 +88,98 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// 校验输入框内容：必须是 12 位十六进制（扫码枪输出通常不带冒号）。
-    /// 校验通过后立即发起连接，连接成功后清空输入框等待下一次扫码。
+    /// 校验通过后立即发起连接，连接成功后清空输入框等待下一次扫码；
+    /// 连接失败则进入每 2 秒一次的自动重连。
     /// </summary>
     private async Task TryConnectAsync()
     {
         if (DataContext is not MotorStudioViewModel vm) return;
 
         var mac = BluetoothViewModel.NormalizeMac(vm.ScannerMacText);
-        if (mac == null) return;
+        if (mac == null)
+        {
+            // 输入不合法（位数不对 / 含非法字符 / 已清空）：不连接，也不再自动重连
+            bool wasRetrying = _retryTimer.IsEnabled;
+            StopRetry();
+            if (wasRetrying)
+            {
+                vm.ShowScannerNotice("已停止自动重连：输入框里的 MAC 校验未通过，请重新扫码", MotorStudioViewModel.ScannerNoticeKind.Error);
+            }
+            return;
+        }
 
         bool connected = await vm.ConnectByScannerMacAsync(mac);
         if (connected)
         {
+            StopRetry();
             vm.ScannerMacText = string.Empty;
             ScannerMacBox.Focus();
+        }
+        else
+        {
+            _retryAttempt = 0;
+            StartRetry();
+            // 连接尝试期间输入框会被临时禁用，焦点会丢，这里还回去，方便直接重扫/改数字
+            RestoreScannerFocus();
+        }
+    }
+
+    private void RestoreScannerFocus()
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (ScannerMacBox.IsEnabled)
+            {
+                ScannerMacBox.Focus();
+                ScannerMacBox.CaretIndex = ScannerMacBox.Text?.Length ?? 0;
+            }
+        }), DispatcherPriority.Input);
+    }
+
+    private void StartRetry()
+    {
+        if (!_retryTimer.IsEnabled)
+        {
+            _retryTimer.Start();
+        }
+    }
+
+    private void StopRetry()
+    {
+        _retryTimer.Stop();
+        _retryAttempt = 0;
+    }
+
+    /// <summary>
+    /// 每 2 秒用输入框里当前的 MAC 再连一次；校验不过就停下来不再打扰。
+    /// </summary>
+    private async void RetryTimer_Tick(object? sender, EventArgs e)
+    {
+        if (DataContext is not MotorStudioViewModel vm)
+        {
+            StopRetry();
+            return;
+        }
+
+        var mac = BluetoothViewModel.NormalizeMac(vm.ScannerMacText);
+        if (mac == null)
+        {
+            StopRetry();
+            vm.ShowScannerNotice("已停止自动重连：输入框里的 MAC 校验未通过，请重新扫码", MotorStudioViewModel.ScannerNoticeKind.Error);
+            return;
+        }
+
+        _retryAttempt++;
+        bool connected = await vm.ConnectByScannerMacAsync(mac, _retryAttempt);
+        if (connected)
+        {
+            StopRetry();
+            vm.ScannerMacText = string.Empty;
+            ScannerMacBox.Focus();
+        }
+        else
+        {
+            RestoreScannerFocus();
         }
     }
 }

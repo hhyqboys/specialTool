@@ -340,7 +340,12 @@ namespace Sumarte.MotorStudio.ViewModels
         /// <summary>
         /// 连接建立过程中或已连接时不接受新的扫码输入，避免重复连接。
         /// </summary>
-        public bool IsScannerInputEnabled => !IsScannerConnected && !_scannerBusy;
+        public bool IsScannerInputEnabled => !IsScannerConnected && (!_scannerBusy || _scannerRetrying);
+
+        /// <summary>
+        /// 自动重连进行中：此时不锁输入框，用户可以边重试边改/重扫 MAC。
+        /// </summary>
+        private bool _scannerRetrying;
 
         private bool _scannerBusy;
 
@@ -369,7 +374,7 @@ namespace Sumarte.MotorStudio.ViewModels
         /// </summary>
         /// <param name="formattedMac">已归一化的 MAC（AA:BB:CC:DD:EE:FF）</param>
         /// <returns>true 表示链路已建立</returns>
-        public async Task<bool> ConnectByScannerMacAsync(string formattedMac)
+        public async Task<bool> ConnectByScannerMacAsync(string formattedMac, int retryAttempt = 0)
         {
             // 双保险：入口处再校验一次，非法 MAC 直接拒绝，不会发起连接
             var normalized = BluetoothViewModel.NormalizeMac(formattedMac);
@@ -398,11 +403,14 @@ namespace Sumarte.MotorStudio.ViewModels
             _lastScannerMacTicks = now;
 
             _scannerBusy = true;
+            _scannerRetrying = retryAttempt > 0;
             OnPropertyChanged(nameof(IsScannerInputEnabled));
 
             try
             {
-                ShowScannerNotice($"正在连接 {formattedMac} …", ScannerNoticeKind.Busy);
+                ShowScannerNotice(retryAttempt > 0
+                    ? $"正在重试连接 {formattedMac}（第 {retryAttempt} 次）…"
+                    : $"正在连接 {formattedMac} …", ScannerNoticeKind.Busy);
 
                 // 默认设备就是蓝牙（顶部已不再提供设备类型下拉）
                 EnsureDefaultCarModel();
@@ -447,7 +455,7 @@ namespace Sumarte.MotorStudio.ViewModels
                 var result = await ConnectAsync();
                 if (result != 0)
                 {
-                    ShowScannerNotice($"连接失败（返回 {result}）：{formattedMac}，请重新扫码或检查设备", ScannerNoticeKind.Error);
+                    ShowScannerNotice($"连接失败（返回 {result}）：{formattedMac}，每 2 秒自动重试中，可重新扫码或清空输入框停止", ScannerNoticeKind.Error);
                     IsDeviceEditable = true;
                     OnPropertyChanged(nameof(IsScannerConnected));
                     Serilog.Log.Warning($"扫码连接失败：{formattedMac}，返回 {result}");
@@ -475,6 +483,7 @@ namespace Sumarte.MotorStudio.ViewModels
             finally
             {
                 _scannerBusy = false;
+                _scannerRetrying = false;
                 OnPropertyChanged(nameof(IsScannerInputEnabled));
                 OnPropertyChanged(nameof(IsScannerConnected));
             }
