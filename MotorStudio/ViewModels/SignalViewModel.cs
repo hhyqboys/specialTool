@@ -1,4 +1,4 @@
-﻿using OxyPlot;
+using OxyPlot;
 using OxyPlot.Series;
 using Serilog;
 using Sumarte.MotorStudio.Models;
@@ -126,7 +126,7 @@ namespace Sumarte.MotorStudio.ViewModels
                     {
                         writeCount = 0;
                         if (Name == string.Empty || Name == null) return;
-                        string appName = "MotorStudio";
+                        string appName = "UpgradeTool";
 
                         // 获取 LocalApplicationData 路径并构建日志目录
                         string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

@@ -1,4 +1,4 @@
-﻿using OxyPlot;
+using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;
 using OxyPlot.Wpf;
@@ -317,7 +317,7 @@ namespace Sumarte.MotorStudio.ViewModels
             _startTime = 0;
             DrawFileList.Clear();
             _drawFileList = new List<DrawSignaViewMolde>();
-            string appName = "MotorStudio";
+            string appName = "UpgradeTool";
             // 获取 LocalApplicationData 路径并构建日志目录
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string exeDirectory = Path.Combine(localAppData, appName, "logs");

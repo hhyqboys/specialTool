@@ -5,7 +5,7 @@
 		<ComponentGroup Id="MotorStudio" Directory="INSTALLFOLDER">
 			<Component>
 				<File Source="MotorStudio.exe" />
-				<RegistryValue Root="HKLM" Key="SOFTWARE\升级工具"  Name="root" Type="string" Value="[INSTALLFOLDER]" Action="write" />
+				<RegistryValue Root="HKLM" Key="SOFTWARE\UpgradeTool"  Name="root" Type="string" Value="[INSTALLFOLDER]" Action="write" />
 				<Shortcut Name="升级工具" Directory="DesktopFolder" Icon="MotorStudio.exe" Advertise="yes" />
 			</Component>
 			

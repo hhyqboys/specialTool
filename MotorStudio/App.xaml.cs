@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using MotorStudio.Services;
 using Serilog;
@@ -117,7 +117,7 @@ public partial class App : Application
 
 
 
-        string appName = "MotorStudio";  
+        string appName = "UpgradeTool";  
 
         // 获取 LocalApplicationData 路径并构建日志目录
         string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

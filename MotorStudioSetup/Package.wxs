@@ -1,5 +1,5 @@
 ﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="升级工具" Manufacturer="spec Team" Version="1.0.30.0" Codepage="936" UpgradeCode="13137703-0c7a-4e10-b404-c9934fd9c6c4">
+  <Package Name="升级工具" Manufacturer="spec Team" Version="1.0.30.0" Codepage="936" UpgradeCode="d6af61b4-a29f-4e09-9ff5-4ed395342fad">
 
 	  <!--The software opens automatically after installation.-->
 	  <CustomAction Id="LaunchApplication"
