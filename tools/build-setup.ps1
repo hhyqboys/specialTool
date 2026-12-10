@@ -42,6 +42,36 @@ try {
            Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $msi) { throw '未找到生成的 MSI' }
 
+    # ---- 产品身份校验：防止合并分支时 Package.wxs 被回退成主分支那套身份 ----
+    # 一旦 UpgradeCode 退回 {13137703-...}，本产品就会被当成主分支 specialTool 的同一产品：
+    # 机器上装了高版本 specialTool 后，装本产品会报“已安装xx的新版本”，必须先卸载对方。
+    $expectUpgradeCode = '{D6AF61B4-A29F-4E09-9FF5-4ED395342FAD}'
+    $expectProductName = '升级工具'
+
+    $wi = New-Object -ComObject WindowsInstaller.Installer
+    $db = $wi.GetType().InvokeMember('OpenDatabase', 'InvokeMethod', $null, $wi, @($msi.FullName, 0))
+    $view = $db.GetType().InvokeMember('OpenView', 'InvokeMethod', $null, $db, @('SELECT Property, Value FROM Property'))
+    $view.GetType().InvokeMember('Execute', 'InvokeMethod', $null, $view, $null)
+    $props = @{}
+    while ($true) {
+        $rec = $view.GetType().InvokeMember('Fetch', 'InvokeMethod', $null, $view, $null)
+        if ($null -eq $rec) { break }
+        $k = [string]$rec.GetType().InvokeMember('StringData', 'GetProperty', $null, $rec, @(1))
+        $val = [string]$rec.GetType().InvokeMember('StringData', 'GetProperty', $null, $rec, @(2))
+        $props[$k] = $val
+    }
+
+    $actualCode = $props['UpgradeCode']
+    $actualName = $props['ProductName']
+    Write-Host "    身份校验: ProductName=$actualName  UpgradeCode=$actualCode  Version=$($props['ProductVersion'])"
+
+    if (-not [string]::Equals($actualCode, $expectUpgradeCode, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "MSI 的 UpgradeCode 是 $actualCode，应为 $expectUpgradeCode —— MotorStudioSetup\Package.wxs 被改回主分支身份了，这样会与 specialTool 冲突"
+    }
+    if ($actualName -ne $expectProductName) {
+        throw "MSI 的 ProductName 是 $actualName，应为 $expectProductName —— 检查 MotorStudioSetup\Package.wxs"
+    }
+
     if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
     $target = Join-Path $OutDir $msi.Name
     Copy-Item $msi.FullName $target -Force

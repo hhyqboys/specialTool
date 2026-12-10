@@ -1,5 +1,5 @@
-﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="升级工具" Manufacturer="spec Team" Version="1.0.30.0" Codepage="936" UpgradeCode="d6af61b4-a29f-4e09-9ff5-4ed395342fad">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="升级工具" Manufacturer="spec Team" Version="1.0.0.1" Codepage="936" UpgradeCode="d6af61b4-a29f-4e09-9ff5-4ed395342fad">
 
 	  <!--The software opens automatically after installation.-->
 	  <CustomAction Id="LaunchApplication"
@@ -12,7 +12,12 @@
 		<Custom Action="LaunchApplication" After="InstallFinalize"></Custom>
 	</InstallExecuteSequence>
 
-    <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)" />
+    <!--
+      同版本重装（每次重打包 ProductCode 都会变）必须把旧的那份「升级工具」清掉再装，
+      否则控制面板里会并列两条同名产品、都写同一个安装目录，卸载任一条都会带走另一条的文件。
+      AllowSameVersionUpgrades 打开后：UpgradeCode 相同、版本相同也按“升级”处理。
+    -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="!(loc.DowngradeError)" />
 
 	  <!--Define the file access control list here. It can only be a build variable not a runtime variable-->
 	  <WixVariable Id="DACL" Value="D:(A;OICI;FR;;;LS)(A;OICI;FA;;;BA)(A;OICI;FR;;;AU)"/>

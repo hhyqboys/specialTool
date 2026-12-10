@@ -464,6 +464,11 @@ namespace Sumarte.MotorStudio.ViewModels
                 await (_udsService.Request(service11.BuildRequest()));
 
                 UpgradeFinished?.Invoke(true, Strings.FirmwareView_Msg_UpdateFinished);
+
+                // 升级成功：进度条先停在 100% 停一下给现场看清，然后自动清零，
+                // 下一台设备扫码连上后从 0 开始，不会让残留的满格进度误导操作员。
+                await Task.Delay(800);
+                DownloadProcess = 0;
                 break;
             }
 
