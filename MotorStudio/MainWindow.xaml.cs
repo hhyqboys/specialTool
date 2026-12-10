@@ -29,6 +29,12 @@ public partial class MainWindow : Window
     /// </summary>
     private int _retryAttempt;
 
+    /// <summary>
+    /// 连续失败到这个次数就停下来，改由红条提示人工处理；
+    /// 否则设备不在 APP 模式时，2 秒一次的重连会一直刷（现场已经刷到第 42 次）。
+    /// </summary>
+    private const int MaxRetryAttempts = 10;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -48,6 +54,14 @@ public partial class MainWindow : Window
 
             // 升级成功时 ViewModel 会清空 MAC 并发起该请求，把焦点交回输入框，直接可以扫下一台
             vm.ScannerInputRefocusRequested += OnScannerInputRefocusRequested;
+
+            // 蓝牙被动断开时停掉自动重连（回调在后台线程，切回 UI 线程操作定时器）
+            vm.ScannerAutoRetryStopRequested += () =>
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    StopRetry();
+                    RestoreScannerFocus();
+                }), DispatcherPriority.Normal);
         }
 
         ScannerMacBox.Focus();
@@ -166,6 +180,14 @@ public partial class MainWindow : Window
         {
             StopRetry();
             vm.ShowScannerNotice("已停止自动重连：输入框里的 MAC 校验未通过，请重新扫码", MotorStudioViewModel.ScannerNoticeKind.Error);
+            return;
+        }
+
+        if (_retryAttempt >= MaxRetryAttempts)
+        {
+            StopRetry();
+            vm.ShowScannerNotice($"已停止自动重连：连续 {MaxRetryAttempts} 次连接失败，请检查设备电源与蓝牙状态后重新扫码", MotorStudioViewModel.ScannerNoticeKind.Error);
+            RestoreScannerFocus();
             return;
         }
 

@@ -333,6 +333,12 @@ namespace Sumarte.MotorStudio.ViewModels
         public event Action? ScannerInputRefocusRequested;
 
         /// <summary>
+        /// 蓝牙被设备侧/系统被动断开时，请求主窗口停掉“每 2 秒自动重连”。
+        /// 设备已经掉线的情况下继续重连只会每 3 秒连一次断一次，把日志和提示刷满。
+        /// </summary>
+        public event Action? ScannerAutoRetryStopRequested;
+
+        /// <summary>
         /// 当前是否正确接到设备（蓝牙链路已建立）。
         /// </summary>
         public bool IsScannerConnected => BluetoothViewAdapter?.Model?.Running ?? false;
@@ -1182,12 +1188,10 @@ namespace Sumarte.MotorStudio.ViewModels
                     });
                     await Application.Current.Dispatcher.InvokeAsync(() =>
                     {
-                        MessageBox.Show(
-                            "The Bluetooth connection was unexpectedly disconnected. Please check the Bluetooth status and reconnect!",
-                            "Bluetooth Disconnected",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning
-                        );
+                        // 现场反馈：链路每断一次就弹一个 MessageBox，几秒一个，很快堆满一屏挡住界面。
+                        // 改成顶部醒目红条提示，并让主窗口停掉自动重连（设备已掉线，再连也是白连）。
+                        ShowScannerNotice("蓝牙已被动断开：请检查设备电源/配对状态后重新扫码连接", ScannerNoticeKind.Error);
+                        ScannerAutoRetryStopRequested?.Invoke();
                     });
                     OnPropertyChanged(nameof(ConnectAction));
                 };

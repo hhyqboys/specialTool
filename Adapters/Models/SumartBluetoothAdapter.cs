@@ -48,6 +48,8 @@ namespace Sumarte.Adapters.Models
         [XmlIgnore]
         private BluetoothLEDevice? _device;
         [XmlIgnore]
+        private GattSession? _session;
+        [XmlIgnore]
         private GattDeviceService? _gattService;
         [XmlIgnore]
         public GattCharacteristic? _writeCharacteristic;
@@ -104,11 +106,25 @@ namespace Sumarte.Adapters.Models
             // TODO: Implement Bluetooth start
             result = await IsBluetoothAdapterNormalAsync() ? 0 : -1;
 
+            // 重连前必须先摘掉旧设备的回调再释放。被 Dispose 的 BluetoothLEDevice 仍可能
+            // 补抛一次 ConnectionStatusChanged(Disconnected)，处理器会把这当成“被动断开”，
+            // 顺手把刚刚连上的新设备一起清理掉 —— 现场日志里“连上 3.5 秒必断”就是这么来的。
             if (_device != null)
-                _device.Dispose();
+            {
+                try { _device.ConnectionStatusChanged -= OnConnectionStatusChanged; } catch { }
+                try { _device.Dispose(); } catch { }
+                _device = null;
+            }
 
             if (_gattService != null)
-                _gattService.Dispose();
+            {
+                try { _gattService.Dispose(); } catch { }
+                _gattService = null;
+            }
+
+            DisposeSession();
+            _writeCharacteristic = null;
+            _notifyCharacteristic = null;
             try
             {
                 _device = await BluetoothLEDevice.FromBluetoothAddressAsync(SelectedSlaveDevInfo.BluetoothAddress);
@@ -117,15 +133,31 @@ namespace Sumarte.Adapters.Models
                 // ★ 关键：在这里订阅连接状态变化事件
                 _device.ConnectionStatusChanged += OnConnectionStatusChanged;
 
+                // 明确要求系统维持这条连接：默认行为下，如果一段时间不做 GATT 操作，
+                // Windows 会在 3~4 秒后自己把链路释放掉，看起来就是“连上就断”。
+                try
+                {
+                    _session = await GattSession.FromDeviceIdAsync(_device.BluetoothDeviceId);
+                    if (_session != null)
+                    {
+                        _session.MaintainConnection = true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning($"创建 GattSession 失败（不影响后续服务发现）：{ex.Message}");
+                }
+
                 /* Old BLE */
-                var servicesResult = await _device.GetGattServicesForUuidAsync(serviceUuid);
+                var servicesResult = await DiscoverServiceAsync(serviceUuid);
+                Log.Debug($"服务发现(旧协议 {serviceUuid})：{servicesResult.Status}，服务数 {servicesResult.Services.Count}");
                 if (servicesResult.Status == GattCommunicationStatus.Success && servicesResult.Services.Count > 0)
                 {
                     //Log.Debug("发现服务");
                     var service = servicesResult.Services[0];
                     _gattService = service;
                     // 发现特征
-                    var characteristicsResult = await service.GetCharacteristicsAsync();
+                    var characteristicsResult = await DiscoverCharacteristicsAsync(service);
                     if (characteristicsResult.Status != GattCommunicationStatus.Success)
                     {
                         return -1;
@@ -143,15 +175,19 @@ namespace Sumarte.Adapters.Models
                         if (characteristic.Uuid == rxUuid && (characteristic.CharacteristicProperties & GattCharacteristicProperties.Notify) != 0)
                         {
                             _notifyCharacteristic = characteristic;
+
+                            // 先挂回调再开通知：反过来的话，设备打开通知后立刻发来的第一帧
+                            // （握手种子）有概率落在 await 的空档里，直接被丢掉。
+                            _notifyCharacteristic.ValueChanged += OnDataReceived;
+
                             var status = await _notifyCharacteristic.WriteClientCharacteristicConfigurationDescriptorAsync(
                                 GattClientCharacteristicConfigurationDescriptorValue.Notify);
 
-                            if (status == GattCommunicationStatus.Success)
+                            if (status != GattCommunicationStatus.Success)
                             {
-
-                                _notifyCharacteristic.ValueChanged += OnDataReceived;
-
-                                // Log.Debug($"找到读方法{characteristic.CharacteristicProperties}");
+                                Log.Warning($"打开通知失败（旧协议 {rxUuid}）：{status}");
+                                _notifyCharacteristic.ValueChanged -= OnDataReceived;
+                                _notifyCharacteristic = null;
                             }
                         }
                     }
@@ -159,9 +195,12 @@ namespace Sumarte.Adapters.Models
                 else
                 {
                     /* New BLE */
-                    servicesResult = await _device.GetGattServicesForUuidAsync(newServiceUuid);
+                    servicesResult = await DiscoverServiceAsync(newServiceUuid);
+                    Log.Debug($"服务发现(新协议 {newServiceUuid})：{servicesResult.Status}，服务数 {servicesResult.Services.Count}");
                     if (servicesResult.Status != GattCommunicationStatus.Success || servicesResult.Services.Count == 0)
                     {
+                        Log.Warning($"未发现任何升级用 BLE 服务，无法建立数据链路（旧协议 {serviceUuid} 与新协议 {newServiceUuid} 均为空）。" +
+                                    $"常见原因：设备刚复位/固件异常，GATT 表不可用，需要给设备断电重启后再连。");
                         return -1;
                     }
 
@@ -169,7 +208,7 @@ namespace Sumarte.Adapters.Models
                     var service = servicesResult.Services[0];
                     _gattService = service;
                     // 发现特征
-                    var characteristicsResult = await service.GetCharacteristicsAsync();
+                    var characteristicsResult = await DiscoverCharacteristicsAsync(service);
                     if (characteristicsResult.Status != GattCommunicationStatus.Success)
                     {
                         return -1;
@@ -187,16 +226,22 @@ namespace Sumarte.Adapters.Models
                         if (characteristic.Uuid == newRxUuid && (characteristic.CharacteristicProperties & GattCharacteristicProperties.Notify) != 0)
                         {
                             _notifyCharacteristic = characteristic;
+
+                            // 同旧协议：先挂回调再开通知，避免漏掉设备打开通知后立即发来的第一帧。
+                            _notifyCharacteristic.ValueChanged += OnDataReceived;
+
                             var status = await _notifyCharacteristic.WriteClientCharacteristicConfigurationDescriptorAsync(
                                 GattClientCharacteristicConfigurationDescriptorValue.Notify);
 
                             if (status == GattCommunicationStatus.Success)
                             {
                                 handshake = true;
-
-                                _notifyCharacteristic.ValueChanged += OnDataReceived;
-                                
-                                // Log.Debug($"找到读方法{characteristic.CharacteristicProperties}");
+                            }
+                            else
+                            {
+                                Log.Warning($"打开通知失败（新协议 {newRxUuid}）：{status}");
+                                _notifyCharacteristic.ValueChanged -= OnDataReceived;
+                                _notifyCharacteristic = null;
                             }
                         }
                     }
@@ -235,9 +280,76 @@ namespace Sumarte.Adapters.Models
             return result;
         }
 
-        private void OnDataReceived(GattCharacteristic sender, GattValueChangedEventArgs evt)
+        /// <summary>
+        /// 按 UUID 发现服务：先强制“不走缓存”，失败再退回系统缓存。
+        /// 固件升级/复位之后设备端的 GATT 表会变，Windows 里那份旧的缓存表
+        /// 会让服务一个都查不到，表现出来就是“连上 3.5 秒自己断、连接返回 -1”。
+        /// </summary>
+        private async Task<GattDeviceServicesResult> DiscoverServiceAsync(Guid uuid)
         {
-            byte[] data = evt.CharacteristicValue.ToArray();
+            if (_device == null) throw new InvalidOperationException("BluetoothLEDevice 尚未创建");
+
+            GattDeviceServicesResult result;
+            try
+            {
+                result = await _device.GetGattServicesForUuidAsync(uuid, BluetoothCacheMode.Uncached);
+                if (result.Status == GattCommunicationStatus.Success && result.Services.Count > 0)
+                {
+                    return result;
+                }
+                Log.Debug($"无缓存发现服务 {uuid} 未命中（{result.Status}，{result.Services.Count} 个），改用缓存表再查一次");
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"无缓存发现服务 {uuid} 异常：{ex.Message}，改用缓存表再查一次");
+            }
+
+            return await _device.GetGattServicesForUuidAsync(uuid);
+        }
+
+        /// <summary>
+        /// 读取服务下的特征，同样优先无缓存。
+        /// </summary>
+        private static async Task<GattCharacteristicsResult> DiscoverCharacteristicsAsync(GattDeviceService service)
+        {
+            try
+            {
+                var result = await service.GetCharacteristicsAsync(BluetoothCacheMode.Uncached);
+                if (result.Status == GattCommunicationStatus.Success)
+                {
+                    return result;
+                }
+                Log.Debug($"无缓存读取特征未命中（{result.Status}），改用缓存表再查一次");
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"无缓存读取特征异常：{ex.Message}，改用缓存表再查一次");
+            }
+
+            return await service.GetCharacteristicsAsync();
+        }
+
+        /// <summary>
+        /// 释放“维持连接”会话。置 false 之后再 Dispose，蓝牙链路才会真正释放。
+        /// </summary>
+        private void DisposeSession()
+        {
+            if (_session == null) return;
+            try
+            {
+                _session.MaintainConnection = false;
+            }
+            catch { }
+            try
+            {
+                _session.Dispose();
+            }
+            catch { }
+            _session = null;
+        }
+
+        private void OnDataReceived(GattCharacteristic sender, GattValueChangedEventArgs evt)
+        {            byte[] data = evt.CharacteristicValue.ToArray();
             string formated = BitConverter.ToString(data);
             Log.Information($"BluetoothAdapter  Rx: Data:{formated}");
             if (!handshake && data.Length == 4)
@@ -295,6 +407,14 @@ namespace Sumarte.Adapters.Models
         {
             if (sender == null)
             {
+                return;
+            }
+
+            // 只处理“当前正在用的这个设备对象”的状态，旧对象（已 Dispose）的残留回调直接丢掉。
+            // 否则旧对象抛一次 Disconnected，就会把刚连上的新设备当成“被动断开”清理掉。
+            if (!ReferenceEquals(sender, _device))
+            {
+                Log.Debug($"忽略旧蓝牙设备对象的状态变更：{sender.ConnectionStatus}");
                 return;
             }
 
@@ -394,6 +514,8 @@ namespace Sumarte.Adapters.Models
                 _writeCharacteristic = null;
                 handshake = false;
 
+                DisposeSession();
+
                 Log.Information("蓝牙资源已清理完成");
             }
             catch (Exception ex)
@@ -471,6 +593,7 @@ namespace Sumarte.Adapters.Models
 
             _gattService?.Dispose();
             _gattService = null;
+            DisposeSession();
             _device?.Dispose();
             _device = null;
             

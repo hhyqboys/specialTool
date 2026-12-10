@@ -181,18 +181,36 @@ namespace Sumarte.MotorStudio.ViewModels
             isDownloadEn = true;
 
             Cts = new CancellationTokenSource();
+            var token = Cts.Token;
+            var start = HighResolutionTimer.Milliseconds;
 
             Service10 service10 = new Service10();
             service10.Subfunc = Service10.EXTENDED_DIAG_SESSION;
             service10.SuppressPositiveResponse = true;
             Pdu request = service10.BuildRequest();
             Pdu? response = await _udsService.Request(request);
-            while (!Cts.Token.IsCancellationRequested)
+
+            // 原来这里是每 5ms 无条件狂发一条 0x10-83：链路已经断开也照发（现场日志里一共 183 条，
+            // 断链 4 秒后还在刷），把 tx 缓冲塞满，后面的 0x27/0x34 全部超时。
+            // 现在改成 100ms 一次，最多 10 秒 / 60 次，链路掉线或取消就立刻停。
+            int tries = 0;
+            while (!token.IsCancellationRequested
+                   && tries < 60
+                   && HighResolutionTimer.Milliseconds - start < 10_000)
             {
+                if (!_bluetoothViewModel.Running && !_uartViewModel.Running)
+                {
+                    Log.Warning("进入扩展会话提前结束：数据链路已断开");
+                    break;
+                }
+
                 request = service10.BuildRequest();
                 response = await _udsService.Request(request);
-                await Task.Delay(5);
+                tries++;
+                await Task.Delay(100);
             }
+
+            Log.Information($"“准备升级”结束：发送 0x10 共 {tries} 次，耗时 {HighResolutionTimer.Milliseconds - start} ms");
         }, p => !isDownloadEn);
 
 
@@ -462,6 +480,11 @@ namespace Sumarte.MotorStudio.ViewModels
                 service11.Subfunc = Service11.HARD_RESET;
                 service11.SuppressPositiveResponse = true;
                 await (_udsService.Request(service11.BuildRequest()));
+
+                // 复位指令发出去之后 ECU 会立刻重启、蓝牙必然断开；先等一小会儿让它收全这一帧，
+                // 再通知界面“升级完成”（界面随后会主动断开链路、清空地址）。
+                Log.Information("已发送 0x11 硬复位，等待设备重启");
+                await Task.Delay(600);
 
                 UpgradeFinished?.Invoke(true, Strings.FirmwareView_Msg_UpdateFinished);
 
