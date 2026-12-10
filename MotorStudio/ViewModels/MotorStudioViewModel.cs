@@ -2130,15 +2130,17 @@ namespace Sumarte.MotorStudio.ViewModels
 
                     // 蓝牙链路建立成功后，立即启动周期上报（0x2C 定义动态 DID + 0x2A FAST_RATE），
                     // 之后界面上的实时数据完全由 ECU 主动上报刷新，无需再点“读取”。
+                    // 本分支是“升级工具”：连上设备后只保持一条干净的 UDS 链路用于刷写，
+                    // 不再启动周期自动上报（0x2C 定义动态 DID + 0x2A FAST_RATE）。
+                    // 那些 0x2A/0x2C 会和编程会话抢链路、把 ECU 从正常模式带偏，
+                    // 现场升级后“复位完就再也连不上”就是这么被搅乱的。
                     if (result == 0)
                     {
-                        Serilog.Log.Information("蓝牙链路已建立，开始启动周期自动上报");
-                        var autoReportResult = await _autoReport.StartAsync();
-                        Serilog.Log.Information($"周期自动上报启动结果：{autoReportResult}");
+                        Serilog.Log.Information("蓝牙链路已建立（升级工具模式）：跳过周期自动上报，链路只用于固件升级");
                     }
                     else
                     {
-                        Serilog.Log.Warning($"蓝牙链路启动失败（返回 {result}），跳过周期自动上报");
+                        Serilog.Log.Warning($"蓝牙链路启动失败（返回 {result}）");
                     }
                     break;
             }
