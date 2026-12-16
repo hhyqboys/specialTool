@@ -677,6 +677,7 @@ namespace Sumarte.MotorStudio.ViewModels
                 if (Model != null)
                 {
                     Model.RShunt = value;
+                    Model.RefreshAffines();
                 }
                 OnPropertyChanged(nameof(RShunt));
             }
@@ -1596,6 +1597,7 @@ namespace Sumarte.MotorStudio.ViewModels
                 return;
             }
             var model = new TorqueViewModel(DynService, _uds, _pidViewModel);
+            model.SetMonitorModel(Model);
             model.RShunt = RShunt;
             var window = new Window
             {

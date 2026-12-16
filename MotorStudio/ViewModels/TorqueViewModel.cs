@@ -647,9 +647,39 @@ namespace Sumarte.MotorStudio.ViewModels
 
         private  double ADC_REFERENCE_VOLTAGE = 3.3;
 
-        public float RShunt { get; set; } = 0.662f;
+        public float RShunt { get; set; } = 0.0084f;
+
+        public float Aop { get; set; } = 0.662f;
 
         private double AMPLIFICATION_GAIN = (0.00183);
+
+        /// <summary>
+        /// Monitor model copied from the loaded XML configuration, so current
+        /// sample resistance / amplifier gain are used for encode/decode.
+        /// </summary>
+        private MonitorModel? _monitorModel;
+
+        /// <summary>
+        /// Attach the loaded <see cref="MonitorModel"/>; null falls back to defaults.
+        /// </summary>
+        public void SetMonitorModel(MonitorModel? monitor)
+        {
+            _monitorModel = monitor;
+            if (monitor != null)
+            {
+                RShunt = monitor.RShunt;
+                Aop = monitor.Aop;
+                ADC_REFERENCE_VOLTAGE = monitor.AdcRefVolt;
+            }
+        }
+
+        /// <summary>
+        /// Get the affine transform for the requested unit from the loaded monitor.
+        /// </summary>
+        private Affine? GetAffine(string unit)
+        {
+            return _monitorModel?.FindAffineByUnit(unit);
+        }
 
         private Int16 step = 10;
 
@@ -1292,8 +1322,7 @@ namespace Sumarte.MotorStudio.ViewModels
             var success = await _securityService.UnlockMCUNoPopAsync();
             if (success)
             {
-                MonitorModel monitorModel = new MonitorModel();
-                Affine? affine = monitorModel.FindAffineByUnit("A");
+                Affine? affine = GetAffine("A");
 
                 if (affine != null)
                 {
@@ -1333,8 +1362,7 @@ namespace Sumarte.MotorStudio.ViewModels
                 var success = await _securityService.UnlockMCUNoPopAsync();
                 if (success)
                 {
-                    MonitorModel monitorModel = new MonitorModel();
-                    Affine? affine = monitorModel.FindAffineByUnit("A");
+                    Affine? affine = GetAffine("A");
                     if (affine != null)
                     {
                         Service2e service2e = new Service2e();

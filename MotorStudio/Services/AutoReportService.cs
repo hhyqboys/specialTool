@@ -120,6 +120,11 @@ namespace Sumarte.MotorStudio.Services
 
         private readonly UdsService _uds;
 
+        /// <summary>
+        /// Monitor model from the loaded XML; null uses built-in fallback defaults.
+        /// </summary>
+        private MonitorModel? _monitorModel;
+
         private CancellationTokenSource? _cts;
         private Task? _rxTask;
         private Task? _parseTask;
@@ -138,8 +143,14 @@ namespace Sumarte.MotorStudio.Services
         public AutoReportService(UdsService udsService)
         {
             _uds = udsService;
+        }
 
-            // 信号定义写死在代码里，构造时直接建立，不依赖外部 XML。
+        /// <summary>
+        /// Attach the loaded <see cref="MonitorModel"/> and rebuild signal coefficients.
+        /// </summary>
+        public void SetMonitorModel(MonitorModel? monitor)
+        {
+            _monitorModel = monitor;
             BuildSignals();
         }
 
@@ -213,8 +224,8 @@ namespace Sumarte.MotorStudio.Services
         {
             try
             {
-                // 只用它按 Unit 生成仿射系数（与主工程 Monitor 的换算口径一致）。
-                var monitor = new MonitorModel
+                // 优先使用 XML 配置中的采样电阻/放大倍数；未注入时回退内置默认值。
+                var monitor = _monitorModel ?? new MonitorModel
                 {
                     RShunt = MONITOR_RSHUNT,
                     Aop = MONITOR_AOP,

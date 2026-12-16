@@ -1729,6 +1729,7 @@ namespace Sumarte.MotorStudio.ViewModels
             BluetoothViewAdapter.Model = Project.BluetoothAdapter;
             // Update the monitor view with monitor model
             Monitor.Model = Project.Monitor;
+            _autoReport.SetMonitorModel(Project.Monitor);
             OnPropertyChanged(nameof(Monitor));
 
             // Update the firmware view with firmware model

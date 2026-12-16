@@ -55,54 +55,65 @@ namespace Sumarte.MotorStudio.Models
         /// The all available affines transform.
         /// </summary>
         [XmlIgnore]
-        public List<Affine> Affines => new List<Affine>
+        public List<Affine> Affines => BuildAffines();
+
+        /// <summary>
+        /// Build the affine transforms from the current sampling parameters.
+        /// Call this after changing <see cref="RShunt"/>, <see cref="Aop"/>,
+        /// <see cref="VbusAop"/> or <see cref="AdcRefVolt"/> so existing signal
+        /// bindings pick up the updated coefficients.
+        /// </summary>
+        private List<Affine> BuildAffines()
         {
-            new Affine
+            return new List<Affine>
             {
-                Unit = "KW",
-                K = 1
-            },
-            new Affine
-            {
-                Unit = "A",
-                K = AdcRefVolt / (65536 * RShunt * Aop)
-            },
-            new Affine
-            {
-                Unit = "V[Bus]",
-                K = AdcRefVolt * VbusAop / 65535
-            },
-            new Affine
-            {
-                Unit = "V",
-                 K = AdcRefVolt * VbusAop / 65535
-            },
-            new Affine
-            {
-                Unit = "RPM",
-                K = 0.6
-            },
-            new Affine
-            {
-                Unit = "rad",
-                K = 1
-            },
-            new Affine
-            {
-                Unit = "Degree",
-                K = 180.0 / 32768,
-            },
-            new Affine
-            {
-                Unit = "Celsius",
-                K = 1,
-            },
-            new Affine
-            {
-                Unit = "%",
-                K = 1,
-            }
-        };
+                new Affine
+                {
+                    Unit = "KW",
+                    K = 1
+                },
+                new Affine
+                {
+                    Unit = "A",
+                    K = AdcRefVolt / (65536 * RShunt * Aop)
+                },
+                new Affine
+                {
+                    Unit = "V[Bus]",
+                    K = AdcRefVolt * VbusAop / 65535
+                },
+                new Affine
+                {
+                    Unit = "V",
+                     K = AdcRefVolt * VbusAop / 65535
+                },
+                new Affine
+                {
+                    Unit = "RPM",
+                    K = 0.6
+                },
+                new Affine
+                {
+                    Unit = "rad",
+                    K = 1
+                },
+                new Affine
+                {
+                    Unit = "Degree",
+                    K = 180.0 / 32768,
+                },
+                new Affine
+                {
+                    Unit = "Celsius",
+                    K = 1,
+                },
+                new Affine
+                {
+                    Unit = "%",
+                    K = 1,
+                }
+            };
+        }
 
         /// <summary>
         /// The all available signals
@@ -167,20 +178,26 @@ namespace Sumarte.MotorStudio.Models
         }
 
         /// <summary>
+        /// Rebuild the affine coefficients and rebind them to every signal.
+        /// </summary>
+        public void RefreshAffines()
+        {
+            foreach (var signal in Signals)
+            {
+                signal.Affine = FindAffineByUnit(signal.Unit);
+            }
+        }
+
+        /// <summary>
         /// The method is used to build the internal references
         /// </summary>
         /// <returns></returns>
         public override bool BuildReferences()
         {
+            RefreshAffines();
+
             foreach (var signal in Signals)
             {
-                Affine? affine = FindAffineByUnit(signal.Unit);
-
-                if (affine != null)
-                {
-                    signal.Affine = affine;
-                }
-
                 signal.BuildReferences();
             }
 
