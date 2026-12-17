@@ -100,6 +100,22 @@
                     SelectedIndex="{Binding SelectedCarModelIndex, Mode=TwoWay}"
                     Style="{StaticResource xHeaderComboBox}" />
 
+                <StackPanel
+                    Margin="0,0,10,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding ShowRShunt, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Style="{StaticResource xHeaderLabel}" Text="RShunt" />
+                    <TextBox
+                        IsReadOnly="True"
+                        IsEnabled="False"
+                        MinWidth="90"
+                        Height="30"
+                        FontSize="13"
+                        VerticalContentAlignment="Center"
+                        Text="{Binding RShuntText, Mode=OneWay}"
+                        ToolTip="当前配置使用的采样电阻（只读）" />
+                </StackPanel>
+
                 <Button
                     Margin="0,0,10,0"
                     Padding="10,4"

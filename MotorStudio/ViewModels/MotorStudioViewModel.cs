@@ -157,6 +157,29 @@ namespace Sumarte.MotorStudio.ViewModels
             "CANFD"
         };
 
+        private bool _showRShunt;
+
+        /// <summary>
+        /// Whether the read-only RShunt monitor is shown in the header.
+        /// </summary>
+        public bool ShowRShunt
+        {
+            get => _showRShunt;
+            set
+            {
+                _showRShunt = value;
+                OnPropertyChanged(nameof(ShowRShunt));
+                OnPropertyChanged(nameof(RShuntText));
+            }
+        }
+
+        /// <summary>
+        /// Current RShunt value from the loaded monitor configuration; displayed read-only.
+        /// </summary>
+        public string RShuntText => Monitor?.Model != null
+            ? Monitor.Model.RShunt.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture)
+            : "0";
+
         private int _selectModeIndex = 0;
         public int SelectModeIndex
         {
@@ -1731,6 +1754,7 @@ namespace Sumarte.MotorStudio.ViewModels
             Monitor.Model = Project.Monitor;
             _autoReport.SetMonitorModel(Project.Monitor);
             OnPropertyChanged(nameof(Monitor));
+            OnPropertyChanged(nameof(RShuntText));
 
             // Update the firmware view with firmware model
             Firmware.Model = Project.Firmware;
