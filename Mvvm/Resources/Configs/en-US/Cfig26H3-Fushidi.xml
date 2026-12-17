@@ -169,7 +169,7 @@
 	<Monitor>
 		<RShunt>0.00401</RShunt>
 		<Aop>0.662</Aop>
-		<VbusAop>72</VbusAop>
+		<VbusAop>41</VbusAop>
 		<AdcRefVolt>3.3</AdcRefVolt>
 		<NominalBusVoltage>72</NominalBusVoltage>
 		<Signals>
