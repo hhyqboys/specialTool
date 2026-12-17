@@ -24,8 +24,8 @@ namespace Sumarte.Mvvm.Models
             // "26G6",
             // "26G9",
             // "26H2",
-             //"26H3",
-             "26M6",
+             "26H3",
+             //"26M6",
              //"26J5",
         };
 #endif

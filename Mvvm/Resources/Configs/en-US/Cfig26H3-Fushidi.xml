@@ -167,7 +167,7 @@
 		<Signals />
 	</Mcu>
 	<Monitor>
-		<RShunt>0.0055</RShunt>
+		<RShunt>0.00401</RShunt>
 		<Aop>0.662</Aop>
 		<VbusAop>72</VbusAop>
 		<AdcRefVolt>3.3</AdcRefVolt>

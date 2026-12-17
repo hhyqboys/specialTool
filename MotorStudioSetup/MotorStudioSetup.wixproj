@@ -1,9 +1,9 @@
 ﻿<Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <DefineConstants>Version=1.1.2.0</DefineConstants>
+    <DefineConstants>Version=1.2.2.0</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <DefineConstants>Version=1.1.2.0</DefineConstants>
+    <DefineConstants>Version=1.2.2.0</DefineConstants>
   </PropertyGroup>
   <PropertyGroup>
     <OutputName>specialTool</OutputName>
